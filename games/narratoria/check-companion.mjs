@@ -81,6 +81,13 @@ assert.ok(html.includes("companionSleepTimer = setTimeout") && html.includes("ui
 assert.ok(html.includes('escritor nocturno') && html.includes('Libro de Plumín'), 'El panel debe presentar a Plumín como compañero que escribe su propio libro.');
 assert.ok(html.includes('radial-gradient(ellipse at 82% 43%') && html.includes('.writing-sidebar .habitat-dome,.writing-sidebar .habitat-perch,.writing-sidebar .habitat-bars,.writing-sidebar .habitat-base { display: none; }'), 'El escenario debe ser un rincón de escritura acogedor, sin barrotes ni base de jaula.');
 assert.ok(html.includes('category: "Estudio"') && html.includes('Escritorio del roble'), 'La tienda debe ofrecer estudios temáticos en lugar de jaulas.');
+assert.equal((html.match(/category:"Compañero"/g) || []).length, 8, 'Debe haber ocho compañeros de escritura originales.');
+for (const id of ['writer_plumin','writer_garabato','writer_nube','writer_miga','writer_chispa','writer_tinta','writer_brote','writer_pompon']) {
+  assert.ok(html.includes('id:"' + id + '"') && html.includes(id + ':{name:'), 'Falta el compañero dibujado ' + id + '.');
+}
+for (const token of ['function writerCompanionMarkup(id)', 'class="doodle-creature"', '@keyframes doodle-write', '@keyframes doodle-think', '@keyframes doodle-sleep', 'slot:"companion"', 'companionItem.id']) {
+  assert.ok(html.includes(token), 'Falta el sistema visual o animación de compañeros: ' + token);
+}
 const rewardHelper = html.match(/function registerOwlPhaseReward\([\s\S]*?\n        }/)?.[0];
 assert.ok(rewardHelper, 'Falta la concesión idempotente de recompensas.');
 const registerOwlPhaseReward = vm.runInNewContext(`${rewardHelper}; registerOwlPhaseReward`);

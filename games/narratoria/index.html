@@ -264,6 +264,31 @@
             background: url("assets/plumin-poses-v2/pose-04.png") no-repeat center / contain;
         }
         .owl-sprite.has-frames { background-image: none; }
+        .owl-sprite.is-doodle { background: none; filter: none; }
+        .doodle-character { position:absolute; inset:0; display:block; }
+        .writer-doodle, .owl-preview-doodle svg { display:block;width:100%;height:100%;overflow:visible; }
+        .doodle-creature { transform-box:fill-box;transform-origin:50% 70%;animation:doodle-breathe 2.8s ease-in-out infinite; }
+        .doodle-outline { fill:none;stroke:#342d32;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7; }
+        .doodle-sketch { fill:none;stroke:#342d32;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.35; }
+        .motion-flap .doodle-creature { animation:doodle-write .42s ease-in-out infinite; }
+        .motion-flap .doodle-wing { transform-box:fill-box;transform-origin:80% 30%;animation:doodle-wing .38s ease-in-out infinite alternate; }
+        .motion-think .doodle-creature { animation:doodle-think 1.8s ease-in-out infinite; }
+        .motion-talk .doodle-mouth { animation:doodle-talk .2s steps(2) infinite;transform-box:fill-box;transform-origin:center; }
+        .motion-cheer .doodle-creature { animation:doodle-cheer .6s ease-in-out 3; }
+        .is-sleeping .doodle-creature { animation:doodle-sleep 3.2s ease-in-out infinite; }
+        .is-sleeping .doodle-eye-open { display:none; } .is-sleeping .doodle-eye-sleep { display:block; }
+        .doodle-eye-sleep { display:none;fill:none;stroke:#342d32;stroke-width:2.4;stroke-linecap:round; }
+        .owl-preview-doodle { display:block;width:84px;height:84px;margin:auto; }
+        .owl-preview-doodle svg { filter:drop-shadow(0 3px 1px rgba(0,0,0,.12)); }
+        .owl-item-preview.companion-preview { display:grid;place-items:center; }
+        @keyframes doodle-breathe { 0%,100%{transform:translateY(0) rotate(-1deg) scale(1)} 50%{transform:translateY(-2px) rotate(1deg) scale(1.015)} }
+        @keyframes doodle-write { 0%,100%{transform:translateY(0) rotate(-2deg) scale(1)} 50%{transform:translateY(-5px) rotate(2deg) scale(1.03,.97)} }
+        @keyframes doodle-wing { from{transform:rotate(-9deg)} to{transform:rotate(20deg)} }
+        @keyframes doodle-think { 0%,100%{transform:translate(0,0) rotate(0)} 40%{transform:translate(2px,-3px) rotate(4deg)} 70%{transform:translate(-1px,-1px) rotate(-2deg)} }
+        @keyframes doodle-talk { 0%{transform:scaleY(.65)} 100%{transform:scaleY(1.25)} }
+        @keyframes doodle-cheer { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-9px) rotate(-5deg)} }
+        @keyframes doodle-sleep { 0%,100%{transform:translateY(2px) scale(1,.98)} 50%{transform:translateY(4px) scale(1.02,.96)} }
+        @media (prefers-reduced-motion: reduce) { .doodle-creature,.motion-flap .doodle-wing,.motion-talk .doodle-mouth { animation:none!important; }
         .owl-frame {
             position: absolute; inset: 0; display: block; width: 100%; height: 100%;
             object-fit: contain; pointer-events: none;
@@ -978,7 +1003,31 @@
             pocion: { name: "Poción de Inspiración", cost: 40, icon: "🧪", desc: "Se usa en la pantalla de ESCRITURA. Te ayuda en la revisión final, pero no garantiza buena nota si faltan objetivos, redacción u ortografía." }
         };
 
+        const WRITER_COMPANIONS = {
+            writer_plumin:{name:"Plumín",body:"M32 57Q25 37 40 22L48 12l8 13Q75 17 89 36q15 24-2 47-17 20-40 13Q25 87 32 57Z",fill:"#d7cdb5",detail:'<path class="doodle-wing" d="M37 57q12-15 24-4-1 16-18 20" fill="#9dbfca" stroke="#342d32" stroke-width="2"/><path d="m60 48 10 5-10 5" fill="#e0a85e" stroke="#342d32" stroke-width="2"/><path d="M45 94q-5 7-10 4m30-2q3 5 8 2" class="doodle-outline"/>'},
+            writer_garabato:{name:"Garabato",body:"M27 58Q18 47 29 38l-4-12 15 7q8-16 21-4 19-9 24 11 19 7 11 23 5 23-19 25-16 17-31 2-23 4-19-15Z",fill:"#f0bf68",detail:'<path class="doodle-wing" d="M30 61q-15 1-13 15 9 7 20-3m39-13q16 0 15 13-7 8-19 0" fill="#ef9a82" stroke="#342d32" stroke-width="2"/><path d="M49 89q7 8 14 0m-26 7-4 5m40-4 5 4" class="doodle-outline"/>'},
+            writer_nube:{name:"Nube",body:"M24 67q-5-18 12-24 2-24 24-17 18-12 27 9 20 1 17 21 5 19-16 23H41Q25 80 24 67Z",fill:"#d5c6e8",detail:'<path class="doodle-wing" d="M35 64q-13-5-15 8 7 11 18 2m42-10q14-8 19 5-5 11-18 8" fill="#b9c6e4" stroke="#342d32" stroke-width="2"/><path d="m51 85-3 9m26-9 3 9m-29-2 9 0m14 0 9 0" class="doodle-outline"/>'},
+            writer_miga:{name:"Miga",body:"M28 66Q21 48 35 37L28 17l19 13q18-10 30 3l15-14-2 25q13 17 0 34-13 17-34 11-21 7-28-8Z",fill:"#b9d8bd",detail:'<path class="doodle-wing" d="M36 58q-14 3-13 16 8 9 20-1m33-15q15 1 16 13-8 10-19 2" fill="#a2cbb0" stroke="#342d32" stroke-width="2"/><path d="M49 85q-3 10-8 10m22-9q3 9 9 9m-30-1-5 3m39-2 5 3" class="doodle-outline"/><path d="M37 27q3-8 8-3m32-1q6-5 8 3" class="doodle-sketch"/>'},
+            writer_chispa:{name:"Chispa",body:"M50 18Q61 31 69 37q21 13 14 35-5 22-29 23-26 0-30-21-5-18 12-31 10-8 14-25Z",fill:"#f4a987",detail:'<path class="doodle-wing" d="M38 60q-12-5-17 7 3 12 18 8m38-15q14-3 17 9-6 10-19 5" fill="#f3c878" stroke="#342d32" stroke-width="2"/><path d="M48 91q-3 8-8 8m25-8 4 8" class="doodle-outline"/>'},
+            writer_tinta:{name:"Tinta",body:"M55 12Q61 26 76 41q15 14 11 30-4 22-29 26-28 1-34-21-4-17 11-33Q48 29 55 12Z",fill:"#899fc9",detail:'<path class="doodle-wing" d="M34 61q-13 1-14 13 8 9 20 0m34-15q14 0 17 12-7 10-19 3" fill="#b2a7d6" stroke="#342d32" stroke-width="2"/><path d="M47 91q-3 7-8 8m25-8q3 7 8 7" class="doodle-outline"/>'},
+            writer_brote:{name:"Brote",body:"M31 70Q20 51 36 39 34 20 53 24 62 8 72 26q18-4 18 18 13 16 0 32-13 16-29 8-19 9-30-2Z",fill:"#b7d29a",detail:'<path class="doodle-wing" d="M36 58q-13 1-14 14 7 10 20 1m35-14q15-1 17 12-7 10-20 4" fill="#95bd8e" stroke="#342d32" stroke-width="2"/><path d="M50 88q-3 7-8 8m23-8q3 7 8 7" class="doodle-outline"/><path d="M55 27q-7 8-1 16 10-5 11-13-4-4-10-3Z" fill="#d2e3a9" stroke="#342d32"/>'},
+            writer_pompon:{name:"Pompón",body:"M24 58Q20 45 32 38q0-20 19-16 12-17 25-1 22-3 22 17 16 13 3 29 3 20-19 21-15 15-30 3-19 8-27-8Q17 77 24 58Z",fill:"#efbfd0",detail:'<path class="doodle-wing" d="M33 59q-13-4-17 8 3 11 17 8m51-15q14-4 17 8-6 11-19 8" fill="#e9a9c2" stroke="#342d32" stroke-width="2"/><path d="M45 89q-4 6-9 5m32-5q4 6 9 5" class="doodle-outline"/><path d="M30 45q7-8 13 0m32-9q8-6 13 2m-48 38q8 4 16 0m16-2q8 3 13-2" class="doodle-sketch"/>'}
+        };
+        function writerCompanionMarkup(id) {
+            const creature=WRITER_COMPANIONS[id]||WRITER_COMPANIONS.writer_plumin;
+            const face='<ellipse cx="46" cy="58" rx="8" ry="10" fill="#fffdf6" stroke="#342d32" stroke-width="1.5"/><ellipse cx="68" cy="58" rx="8" ry="10" fill="#fffdf6" stroke="#342d32" stroke-width="1.5"/><circle class="doodle-eye-open" cx="48" cy="59" r="3.1" fill="#342d32"/><circle class="doodle-eye-open" cx="70" cy="59" r="3.1" fill="#342d32"/><path class="doodle-eye-sleep" d="M41 59q5 5 10 0m12 0q5 5 10 0"/><ellipse cx="34" cy="70" rx="5" ry="2.4" fill="#e9948d" opacity=".72"/><ellipse cx="81" cy="70" rx="5" ry="2.4" fill="#e9948d" opacity=".72"/><path class="doodle-mouth" d="M53 72q4 4 8 0" fill="none" stroke="#342d32" stroke-width="2"/>';
+            return '<svg class="writer-doodle" viewBox="0 0 110 110" role="img" aria-label="'+creature.name+'"><g class="doodle-creature"><path d="'+creature.body+'" fill="'+creature.fill+'" stroke="#342d32" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="'+creature.body+'" transform="translate(1.8 -1.2)" fill="none" stroke="#342d32" stroke-width="1" opacity=".48" stroke-dasharray="2 2.2"/>'+creature.detail+'<path d="M39 47q7-4 13-1m12 0q8-4 14 1" class="doodle-sketch"/>'+face+'<path d="M27 72q8 6 17 4m35 2q8 2 14-4M35 38q5-6 10-7m22 1q8 2 10 8" class="doodle-sketch"/></g></svg>';
+        }
         const OWL_SHOP_ITEMS = [
+            { id:"writer_plumin",name:"Plumín",category:"Compañero",slot:"companion",cost:0,currency:"plumillas",icon:"🐦",desc:"El pequeño cronista de trazo a lápiz que te acompaña.",included:true },
+            { id:"writer_garabato",name:"Garabato",category:"Compañero",slot:"companion",cost:0,currency:"plumillas",icon:"🖍️",desc:"Un revoltijo alegre de tinta y lápiz.",included:true },
+            { id:"writer_nube",name:"Nube",category:"Compañero",slot:"companion",cost:0,currency:"plumillas",icon:"☁️",desc:"Una criatura blandita que flota con cada idea.",included:true },
+            { id:"writer_miga",name:"Miga",category:"Compañero",slot:"companion",cost:8,currency:"plumillas",icon:"🍃",desc:"Un brotecillo de cuaderno que celebra cada línea." },
+            { id:"writer_chispa",name:"Chispa",category:"Compañero",slot:"companion",cost:10,currency:"plumillas",icon:"✨",desc:"Una llamita curiosa que salta de palabra en palabra." },
+            { id:"writer_tinta",name:"Tinta",category:"Compañero",slot:"companion",cost:12,currency:"plumillas",icon:"💧",desc:"Una criatura de tinta azul que acompaña cada página." },
+            { id:"writer_brote",name:"Brote",category:"Compañero",slot:"companion",cost:14,currency:"plumillas",icon:"🌱",desc:"Una hojita que crece con las historias." },
+            { id:"writer_pompon",name:"Pompón",category:"Compañero",slot:"companion",cost:16,currency:"plumillas",icon:"🧶",desc:"El más mullido del gremio; se balancea al pensar." },
+
             { id: "skin_grafito", name: "Plumín original", category: "Aspecto", slot: "skin", cost: 0, icon: "✏️", cssClass: "", desc: "Su plumaje de lápiz, tal como llegó al Gremio.", included: true },
             { id: "skin_nieve", name: "Nieve de biblioteca", category: "Aspecto", slot: "skin", cost: 40, icon: "❄️", cssClass: "skin-nieve", desc: "Plumaje claro como las páginas recién estrenadas." },
             { id: "skin_luna", name: "Azul de medianoche", category: "Aspecto", slot: "skin", cost: 50, icon: "🌙", cssClass: "skin-luna", desc: "Un tono nocturno para historias de misterio." },
@@ -1046,8 +1095,8 @@
         };
         const preloadOwlSequence = async frames => (await Promise.all(frames.map(preloadOwlFrame))).filter(Boolean);
         const DEFAULT_OWL_STATE = {
-            owned: ["skin_grafito", "cage_roble"],
-            equipped: { skin: "skin_grafito", head: "", face: "", body: "", cage: "cage_roble", bookcase: "", lamp: "", plant: "", rug: "", desk: "", window: "" },
+            owned: ["skin_grafito", "cage_roble", "writer_plumin", "writer_garabato", "writer_nube"],
+            equipped: { skin: "skin_grafito", companion: "writer_plumin", head: "", face: "", body: "", cage: "cage_roble", bookcase: "", lamp: "", plant: "", rug: "", desk: "", window: "" },
             coins: 0, homeLevel: 1, totalWordsWritten: 0, rewardLedgers: {}, phaseRewardLedgers: {}, memories: []
         };
 
@@ -2143,7 +2192,7 @@
                 else state.tinteros -= item.cost;
                 state.owl.owned.push(id);
                 state.owl.equipped[item.slot] = id;
-                if (item.currency === 'plumillas') room.placeLegacy(item);
+                if (item.currency === 'plumillas' && item.slot !== 'companion') room.placeLegacy(item);
                 state.stats.items++;
                 if(state.stats.items >= 1) game.checkAchievement('a_shop_1');
                 if(state.stats.items >= 5) game.checkAchievement('a_shop_5');
@@ -2158,7 +2207,7 @@
                 state.owl = normalizeOwlState(state.owl);
                 if (!item || !state.owl.owned.includes(id)) return;
                 state.owl.equipped[item.slot] = id;
-                if (item.currency === 'plumillas') room.placeLegacy(item);
+                if (item.currency === 'plumillas' && item.slot !== 'companion') room.placeLegacy(item);
                 storage.save();
                 ui.renderOwl();
                 ui.renderShop();
@@ -2658,6 +2707,7 @@
                 clearTimeout(owlMotionTimer);
                 clearInterval(owlFrameTimer);
                 const generation = ++owlMotionGeneration;
+                if ([...sprites].every(sprite => sprite.classList.contains("is-doodle"))) return;
                 const frames = OWL_FRAME_SEQUENCES[mode] || OWL_FRAME_SEQUENCES.idle;
                 preloadOwlSequence(frames).then(loadedFrames => {
                     if (generation !== owlMotionGeneration || !loadedFrames.length) return;
@@ -2698,6 +2748,7 @@
                 const equipped = state.owl.equipped;
                 const selected = slot => OWL_SHOP_ITEMS.find(item => item.id === equipped[slot]);
                 const skin = selected('skin');
+                const companionItem = selected("companion") || OWL_SHOP_ITEMS.find(item => item.id === "writer_plumin");
                 const cage = selected('cage');
                 const skinClasses = OWL_SHOP_ITEMS.filter(item => item.slot === 'skin' && item.cssClass).map(item => item.cssClass);
                 document.querySelectorAll('.owl-habitat').forEach(habitat => {
@@ -2712,13 +2763,16 @@
                 });
                 document.querySelectorAll('.owl-sprite').forEach(sprite => {
                     sprite.classList.remove(...skinClasses);
+                    sprite.classList.add("is-doodle");
                     if (skin?.cssClass) sprite.classList.add(skin.cssClass);
                     const overlays = ['head', 'face', 'body'].map(slot => selected(slot)).filter(item => item && OWL_ACCESSORY_ART[item.id]);
                     sprite.classList.add('has-frames');
                     const homePieces = ['bookcase', 'lamp', 'plant', 'rug', 'desk', 'window'].map(slot => selected(slot)).filter(Boolean);
-                    sprite.innerHTML = `${overlays.map(owlAccessoryBackMarkup).join('')}<img class="owl-frame" src="${owlPose(4)}" alt="" aria-hidden="true" draggable="false">${overlays.map(owlAccessoryMarkup).join('')}`;
+                    sprite.innerHTML = overlays.map(owlAccessoryBackMarkup).join("") + '<span class="doodle-character">' + writerCompanionMarkup(companionItem.id) + '</span>' + overlays.map(owlAccessoryMarkup).join("");
                 });
-                const label = [skin, selected('head'), selected('face'), selected('body'), cage].filter(Boolean).map(item => item.name).join(' · ');
+                const label = [companionItem, selected('head'), selected('face'), selected('body'), cage].filter(Boolean).map(item => item.name).join(' · ');
+                document.querySelectorAll(".companion-name").forEach(node => { node.textContent = companionItem.name + " · compañero de escritura"; });
+                document.querySelectorAll(".manuscript-label span:first-child").forEach(node => { node.textContent = "Libro de " + companionItem.name; });
                 ['writing-owl-equipped', 'shop-owl-equipped'].forEach(id => {
                     const node = document.getElementById(id);
                     if (node) node.textContent = label;
@@ -2753,7 +2807,7 @@
                 clearTimeout(companionSleepTimer);
                 document.getElementById('writer-companion')?.classList.remove('is-sleeping');
                 const dialogue = document.getElementById('companion-dialogue');
-                if (dialogue) dialogue.textContent = '¡Huu-huu! Ya estoy listo para llenar otra página contigo.';
+                if (dialogue) dialogue.textContent = "¡Ya estoy listo para llenar otra página contigo!";
                 const status = document.getElementById('companion-status');
                 if (status) status.textContent = '¡Plumín saluda!';
                 ui.setOwlMotion('talk');
@@ -2774,14 +2828,16 @@
                         : `game.buyOwlItem('${item.id}')`;
                     const buttonText = equipped ? 'Equipado' : (owned ? 'Equipar' : (item.included ? 'Incluido' : `Comprar · ${item.cost} ${currency}`));
                     const isFurniture = item.currency === 'plumillas';
-                    const preview = isFurniture
+                    const preview = item.slot === "companion"
+                        ? '<span class="owl-preview-doodle">' + writerCompanionMarkup(item.id) + '</span>'
+                        : (isFurniture
                         ? `<span class="furniture-preview">${item.icon}</span>`
                         : (item.slot === 'skin'
                             ? `<span class="owl-preview-sprite ${item.cssClass || ''}"></span>`
                             : (item.slot === 'cage'
                                 ? `<span class="cage-preview ${item.cssClass || ''}">${item.icon}</span>`
-                                : `<span class="owl-preview-sprite"></span>${owlAccessoryBackMarkup(item)}${owlAccessoryMarkup(item)}`));
-                    const previewClass = (item.slot === 'skin' || item.slot === 'cage' || isFurniture) ? '' : ' accessory-preview';
+                                : `<span class="owl-preview-sprite"></span>${owlAccessoryBackMarkup(item)}${owlAccessoryMarkup(item)}`)));
+                    const previewClass = item.slot === "companion" ? " companion-preview" : ((item.slot === 'skin' || item.slot === 'cage' || isFurniture) ? '' : ' accessory-preview');
                     return `<article class="owl-shop-card">
                         <div class="owl-item-preview${previewClass}">${preview}</div>
                         <span class="owl-item-category">${escapeHTML(item.category)}</span>
