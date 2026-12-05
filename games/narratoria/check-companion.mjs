@@ -47,7 +47,7 @@ for (const token of [
   'talk: owlSequence([5, 6, 7, 8], 33)', 'flap: owlSequence([9, 10, 11, 12], 49)',
   'think: owlSequence([1, 2, 3, 4], 17)', 'cheer: owlSequence([13, 14, 15, 16], 65)',
   'sprite.style.setProperty(\'--owl-head-angle\'', 'sprite.style.setProperty(\'--owl-body-angle\'',
-  'OWL_ACCESSORY_BACK_ART', 'owlAccessoryBackMarkup(item)', 'game.awardOwlWritingCoins(c)',
+  'OWL_ACCESSORY_BACK_ART', 'owlAccessoryBackMarkup(item)',
   'game.upgradeOwlHome()', 'normalizeOwlState(source.owl)', 'normalizeOwlState(loaded.owl)'
 ]) assert.ok(html.includes(token), `Falta el comportamiento esperado de Plumín: ${token}`);
 
@@ -77,6 +77,10 @@ assert.ok(html.includes('id="owl-writing-desk"') && html.includes('id="owl-desk-
 assert.ok(html.includes('phaseRewardLedgers') && html.includes('registerOwlPhaseReward'), 'Las recompensas deben guardarse por historia y fase.');
 assert.ok(html.includes('game.trackOwlWritingProgress(c)') && !html.includes('game.awardOwlWritingCoins(c)'), 'Escribir palabras no debe conceder plumillas.');
 assert.ok(html.includes("companion.classList.toggle('is-thinking'") && html.includes("ui.setOwlMotion('think')"), 'Una pausa debe cambiar la postura de Plumín.');
+assert.ok(html.includes("companionSleepTimer = setTimeout") && html.includes("ui.setOwlMotion('sleep')") && html.includes("is-sleeping"), 'Tras una pausa larga, Plumín debe dormirse y mostrarlo en escena.');
+assert.ok(html.includes('escritor nocturno') && html.includes('Libro de Plumín'), 'El panel debe presentar a Plumín como compañero que escribe su propio libro.');
+assert.ok(html.includes('radial-gradient(ellipse at 82% 43%') && html.includes('.writing-sidebar .habitat-dome,.writing-sidebar .habitat-perch,.writing-sidebar .habitat-bars,.writing-sidebar .habitat-base { display: none; }'), 'El escenario debe ser un rincón de escritura acogedor, sin barrotes ni base de jaula.');
+assert.ok(html.includes('category: "Estudio"') && html.includes('Escritorio del roble'), 'La tienda debe ofrecer estudios temáticos en lugar de jaulas.');
 const rewardHelper = html.match(/function registerOwlPhaseReward\([\s\S]*?\n        }/)?.[0];
 assert.ok(rewardHelper, 'Falta la concesión idempotente de recompensas.');
 const registerOwlPhaseReward = vm.runInNewContext(`${rewardHelper}; registerOwlPhaseReward`);
