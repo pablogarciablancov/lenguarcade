@@ -2835,7 +2835,7 @@
                             ? `<span class="owl-preview-sprite ${item.cssClass || ''}"></span>`
                             : (item.slot === 'cage'
                                 ? `<span class="cage-preview ${item.cssClass || ''}">${item.icon}</span>`
-                                : `<span class="owl-preview-sprite"></span>${owlAccessoryBackMarkup(item)}${owlAccessoryMarkup(item)}`));
+                                : `<span class="owl-preview-sprite"></span>${owlAccessoryBackMarkup(item)}${owlAccessoryMarkup(item)}`)));
                     const previewClass = item.slot === "companion" ? " companion-preview" : ((item.slot === 'skin' || item.slot === 'cage' || isFurniture) ? '' : ' accessory-preview');
                     return `<article class="owl-shop-card">
                         <div class="owl-item-preview${previewClass}">${preview}</div>
