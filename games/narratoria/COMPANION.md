@@ -8,18 +8,15 @@ La guía narrativa permanece plegable y Plumín aparece una sola vez, grande y s
 
 La progresión toma como punto de partida la idea de acompañar la escritura de [Little Writer Desktop Companion](https://store.steampowered.com/app/4672770/Little_Writer_Desktop_Companion/), adaptada aquí al manuscrito por fases de Narratoria y a una economía propia para el hogar de Plumín.
 
-## Preparación de poses
+## Sprites pixel art
 
-Para regenerar los fotogramas a partir de las 80 poses fuente, instala Pillow, NumPy y SciPy y ejecuta:
+Los ocho compañeros usan una lámina PNG independiente en `assets/writelings/`. Cada lámina mide 1024×512 px y contiene una cuadrícula de 4×2 fotogramas de 256×256 px. El orden es: reposo, parpadeo, escritura, escritura animada, pensamiento, diálogo, celebración y sueño.
 
-- `python -m pip install pillow numpy scipy`
-- `python games/narratoria/prepare-plumin-poses.py`
-
-El proceso conserva el componente conectado más grande de cada dibujo, elimina fragmentos separados, normaliza el tamaño y alinea los pies a la misma base. Escribe un manifiesto con dimensiones, caja visible y hashes. El navegador carga solo los WebP resultantes.
+`writerCompanionMarkup(id)` inserta la lámina correspondiente y `ui.setOwlMotion()` cambia la posición del fondo para mostrar cada fotograma. La animación ambiental mueve unos píxeles el dibujo; la opción de movimiento reducido desactiva ese movimiento.
 
 ## Validación
 
-- `node games/narratoria/check-companion.mjs` comprueba los 80 WebP, transparencia, tamaño común, manifiesto, movimientos, accesorios, inventario y progresión.
+- `node games/narratoria/check-companion.mjs` comprueba las ocho láminas, sus dimensiones, la cuadrícula 4×2, las poses, los accesorios y la progresión.
 - `node scripts/check-syntax.mjs` valida el JavaScript.
-- En Narratoria, prueba reposo, escritura, saludo, celebración y cambio de fase; compra un mueble, amplía la casa, recarga y comprueba que el hogar y el saldo permanecen.
+- En Narratoria, prueba reposo, escritura, saludo, celebración y cambio de fase; compra un accesorio, amplía el estudio, recarga y comprueba que el hogar y el saldo permanecen.
 - Todos los cambios pertenecen a `games/narratoria/`.
