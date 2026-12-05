@@ -16,7 +16,7 @@ Los ocho compañeros usan una lámina PNG independiente en `assets/writelings/`.
 
 ## Validación
 
-- `node games/narratoria/check-companion.mjs` comprueba las ocho láminas, sus dimensiones, la cuadrícula 4×2, las poses, los accesorios y la progresión.
+- `node games/narratoria/check-companion.mjs` comprueba las ocho láminas, sus dimensiones, la cuadrícula 4×2, las poses, los muebles y la progresión; también confirma que no quedan accesorios equipables.
 - `node scripts/check-syntax.mjs` valida el JavaScript.
-- En Narratoria, prueba reposo, escritura, saludo, celebración y cambio de fase; compra un accesorio, amplía el estudio, recarga y comprueba que el hogar y el saldo permanecen.
+- En Narratoria, prueba reposo, escritura, saludo, celebración y cambio de fase; añade un mueble al estudio, recarga y comprueba que el hogar y el saldo permanecen.
 - Todos los cambios pertenecen a `games/narratoria/`.
