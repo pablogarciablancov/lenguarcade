@@ -85,7 +85,7 @@ assert.equal((html.match(/category:"Compañero"/g) || []).length, 8, 'Debe haber
 for (const id of ['writer_plumin','writer_garabato','writer_nube','writer_miga','writer_chispa','writer_tinta','writer_brote','writer_pompon']) {
   assert.ok(html.includes('id:"' + id + '"') && html.includes(id + ':{name:'), 'Falta el compañero dibujado ' + id + '.');
 }
-for (const token of ['function writerCompanionMarkup(id)', 'class="doodle-creature"', '@keyframes doodle-write', '@keyframes doodle-think', '@keyframes doodle-sleep', 'slot: "companion"', 'companionItem.id']) {
+for (const token of ['function writerCompanionMarkup(id)', 'class="doodle-creature"', '@keyframes doodle-write', '@keyframes doodle-think', '@keyframes doodle-sleep', 'slot:"companion"', 'companionItem.id']) {
   assert.ok(html.includes(token), 'Falta el sistema visual o animación de compañeros: ' + token);
 }
 const rewardHelper = html.match(/function registerOwlPhaseReward\([\s\S]*?\n        }/)?.[0];
