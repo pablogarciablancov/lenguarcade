@@ -261,34 +261,43 @@
         }
         .owl-sprite {
             position: relative; display: block; width: 100%; height: 100%; isolation: isolate;
-            background: url("assets/plumin-poses-v2/pose-04.png") no-repeat center / contain;
+            background: none;
         }
         .owl-sprite.has-frames { background-image: none; }
-        .owl-sprite.is-doodle { background: none; filter: none; }
-        .doodle-character { position:absolute; inset:0; display:block; }
-        .writer-doodle, .owl-preview-doodle svg { display:block;width:100%;height:100%;overflow:visible; }
-        .doodle-creature { transform-box:fill-box;transform-origin:50% 70%;animation:doodle-breathe 2.8s ease-in-out infinite; }
-        .doodle-outline { fill:none;stroke:#342d32;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7; }
-        .doodle-sketch { fill:none;stroke:#342d32;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.35; }
-        .motion-flap .doodle-creature { animation:doodle-write .42s ease-in-out infinite; }
-        .motion-flap .doodle-wing { transform-box:fill-box;transform-origin:80% 30%;animation:doodle-wing .38s ease-in-out infinite alternate; }
-        .motion-think .doodle-creature { animation:doodle-think 1.8s ease-in-out infinite; }
-        .motion-talk .doodle-mouth { animation:doodle-talk .2s steps(2) infinite;transform-box:fill-box;transform-origin:center; }
-        .motion-cheer .doodle-creature { animation:doodle-cheer .6s ease-in-out 3; }
-        .is-sleeping .doodle-creature { animation:doodle-sleep 3.2s ease-in-out infinite; }
-        .is-sleeping .doodle-eye-open { display:none; } .is-sleeping .doodle-eye-sleep { display:block; }
-        .doodle-eye-sleep { display:none;fill:none;stroke:#342d32;stroke-width:2.4;stroke-linecap:round; }
-        .owl-preview-doodle { display:block;width:84px;height:84px;margin:auto; }
-        .owl-preview-doodle svg { filter:drop-shadow(0 3px 1px rgba(0,0,0,.12)); }
-        .owl-item-preview.companion-preview { display:grid;place-items:center; }
-        @keyframes doodle-breathe { 0%,100%{transform:translateY(0) rotate(-1deg) scale(1)} 50%{transform:translateY(-2px) rotate(1deg) scale(1.015)} }
-        @keyframes doodle-write { 0%,100%{transform:translateY(0) rotate(-2deg) scale(1)} 50%{transform:translateY(-5px) rotate(2deg) scale(1.03,.97)} }
-        @keyframes doodle-wing { from{transform:rotate(-9deg)} to{transform:rotate(20deg)} }
-        @keyframes doodle-think { 0%,100%{transform:translate(0,0) rotate(0)} 40%{transform:translate(2px,-3px) rotate(4deg)} 70%{transform:translate(-1px,-1px) rotate(-2deg)} }
-        @keyframes doodle-talk { 0%{transform:scaleY(.65)} 100%{transform:scaleY(1.25)} }
-        @keyframes doodle-cheer { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-9px) rotate(-5deg)} }
-        @keyframes doodle-sleep { 0%,100%{transform:translateY(2px) scale(1,.98)} 50%{transform:translateY(4px) scale(1.02,.96)} }
-        @media (prefers-reduced-motion: reduce) { .doodle-creature,.motion-flap .doodle-wing,.motion-talk .doodle-mouth { animation:none!important; } }
+        .owl-sprite.is-pixel-art { background: none; filter: none; }
+        .doodle-character { position: absolute; inset: 0; display: block; }
+        .pixel-companion-sheet {
+            position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+            overflow: hidden; background-repeat: no-repeat; background-size: 400% 200%;
+            background-position: 0 0; image-rendering: pixelated; pointer-events: none;
+            animation: pixel-breathe 3s steps(2, end) infinite;
+        }
+        .pixel-companion-sheet[data-companion="writer_plumin"] { background-image: url("assets/writelings/writer_plumin.png"); }
+        .pixel-companion-sheet[data-companion="writer_garabato"] { background-image: url("assets/writelings/writer_garabato.png"); }
+        .pixel-companion-sheet[data-companion="writer_nube"] { background-image: url("assets/writelings/writer_nube.png"); }
+        .pixel-companion-sheet[data-companion="writer_miga"] { background-image: url("assets/writelings/writer_miga.png"); }
+        .pixel-companion-sheet[data-companion="writer_chispa"] { background-image: url("assets/writelings/writer_chispa.png"); }
+        .pixel-companion-sheet[data-companion="writer_tinta"] { background-image: url("assets/writelings/writer_tinta.png"); }
+        .pixel-companion-sheet[data-companion="writer_brote"] { background-image: url("assets/writelings/writer_brote.png"); }
+        .pixel-companion-sheet[data-companion="writer_pompon"] { background-image: url("assets/writelings/writer_pompon.png"); }
+        .owl-preview-doodle { position: relative; display: block; width: 84px; height: 84px; margin: auto; overflow: hidden; }
+        .owl-item-preview.companion-preview { display: grid; place-items: center; }
+        .owl-sprite.is-pixel-art .owl-wearable.slot-head { left: 58%; top: 3%; width: 46%; height: 23%; }
+        .owl-sprite.is-pixel-art .owl-wearable.slot-face { left: 57%; top: 25%; width: 40%; height: 18%; }
+        .owl-sprite.is-pixel-art .owl-wearable.slot-body { left: 57%; top: 39%; width: 44%; height: 23%; }
+        .owl-sprite.is-pixel-art .owl-wearable.slot-back { left: 57%; top: 37%; width: 45%; height: 30%; }
+        @keyframes pixel-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+        .motion-flap .pixel-companion-sheet { animation: pixel-write .34s steps(2, end) infinite; }
+        .motion-think .pixel-companion-sheet { animation: pixel-think 1s steps(2, end) infinite; }
+        .motion-talk .pixel-companion-sheet { animation: pixel-talk .38s steps(2, end) infinite; }
+        .motion-cheer .pixel-companion-sheet { animation: pixel-cheer .48s steps(2, end) 3; }
+        .is-sleeping .pixel-companion-sheet, .motion-sleep .pixel-companion-sheet { animation: pixel-sleep 3s steps(2, end) infinite; }
+        @keyframes pixel-write { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+        @keyframes pixel-think { 0%,100% { transform: translate(0,0); } 50% { transform: translate(1px,-1px); } }
+        @keyframes pixel-talk { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+        @keyframes pixel-cheer { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        @keyframes pixel-sleep { 0%,100% { transform: translateY(2px); } 50% { transform: translateY(4px); } }
+        @media (prefers-reduced-motion: reduce) { .pixel-companion-sheet { animation: none !important; } }
         .owl-frame {
             position: absolute; inset: 0; display: block; width: 100%; height: 100%;
             object-fit: contain; pointer-events: none;
@@ -462,7 +471,8 @@
         .writing-sidebar .owl-writing-desk { z-index: 5; left: 7%; right: 7%; bottom: 28px; height: 12px; border-color: #543c32; background: linear-gradient(#bd8d5a,#79513a); box-shadow: 0 4px 0 #49352e, 0 8px 13px rgba(15,12,20,.36); }
         .writing-sidebar .owl-writing-desk::before,.writing-sidebar .owl-writing-desk::after { top: 9px; height: 24px; background: linear-gradient(90deg,#654532,#956642); }
         .writing-sidebar .owl-desk-notebook { z-index: 6; right: 19%; bottom: 35px; width: 46px; height: 29px; border-color: #76634d; background: repeating-linear-gradient(0deg,#fff3d3 0 5px,#d8c6a2 6px 7px); box-shadow: 0 2px 0 #4c443a, 0 0 12px rgba(255,221,159,.28); }
-        .writing-sidebar .habitat-owl { z-index: 4; left: 53%; bottom: 22px; width: 174px; height: 174px; }
+        .writing-sidebar .owl-writing-desk,.writing-sidebar .owl-desk-notebook { display: none; }
+        .writing-sidebar .habitat-owl { z-index: 4; left: 50%; bottom: 0; width: 100%; height: 100%; transform: translateX(-50%); }
         .writing-sidebar .owl-notebook { z-index: 2; top: 12px; right: 12px; width: 94px; min-height: 48px; padding: 6px 7px; color: #f5e8cb; border: 1px solid rgba(243,211,157,.35); border-radius: 8px; background: rgba(27,31,43,.78); box-shadow: 0 4px 10px rgba(10,12,20,.24); transform: rotate(1deg); }
         .writing-sidebar .owl-notebook strong { color: #f3cf86; }
         .writing-sidebar .home-piece { z-index: 2; width: 34px; height: 36px; border: 1px solid rgba(255,236,191,.18); border-radius: 9px; background: rgba(29,31,42,.66); box-shadow: 0 3px 7px rgba(10,12,18,.2); font-size: 1.18rem; }
@@ -1014,17 +1024,16 @@
             writer_pompon:{name:"Pompón",body:"M24 58Q20 45 32 38q0-20 19-16 12-17 25-1 22-3 22 17 16 13 3 29 3 20-19 21-15 15-30 3-19 8-27-8Q17 77 24 58Z",fill:"#efbfd0",detail:'<path class="doodle-wing" d="M33 59q-13-4-17 8 3 11 17 8m51-15q14-4 17 8-6 11-19 8" fill="#e9a9c2" stroke="#342d32" stroke-width="2"/><path d="M45 89q-4 6-9 5m32-5q4 6 9 5" class="doodle-outline"/><path d="M30 45q7-8 13 0m32-9q8-6 13 2m-48 38q8 4 16 0m16-2q8 3 13-2" class="doodle-sketch"/>'}
         };
         function writerCompanionMarkup(id) {
-            const creature=WRITER_COMPANIONS[id]||WRITER_COMPANIONS.writer_plumin;
-            const face='<ellipse cx="46" cy="58" rx="8" ry="10" fill="#fffdf6" stroke="#342d32" stroke-width="1.5"/><ellipse cx="68" cy="58" rx="8" ry="10" fill="#fffdf6" stroke="#342d32" stroke-width="1.5"/><circle class="doodle-eye-open" cx="48" cy="59" r="3.1" fill="#342d32"/><circle class="doodle-eye-open" cx="70" cy="59" r="3.1" fill="#342d32"/><path class="doodle-eye-sleep" d="M41 59q5 5 10 0m12 0q5 5 10 0"/><ellipse cx="34" cy="70" rx="5" ry="2.4" fill="#e9948d" opacity=".72"/><ellipse cx="81" cy="70" rx="5" ry="2.4" fill="#e9948d" opacity=".72"/><path class="doodle-mouth" d="M53 72q4 4 8 0" fill="none" stroke="#342d32" stroke-width="2"/>';
-            return '<svg class="writer-doodle" viewBox="0 0 110 110" role="img" aria-label="'+creature.name+'"><g class="doodle-creature"><path d="'+creature.body+'" fill="'+creature.fill+'" stroke="#342d32" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="'+creature.body+'" transform="translate(1.8 -1.2)" fill="none" stroke="#342d32" stroke-width="1" opacity=".48" stroke-dasharray="2 2.2"/>'+creature.detail+'<path d="M39 47q7-4 13-1m12 0q8-4 14 1" class="doodle-sketch"/>'+face+'<path d="M27 72q8 6 17 4m35 2q8 2 14-4M35 38q5-6 10-7m22 1q8 2 10 8" class="doodle-sketch"/></g></svg>';
+            const creature = WRITER_COMPANIONS[id] || WRITER_COMPANIONS.writer_plumin;
+            return '<span class="pixel-companion-sheet" data-companion="' + id + '" role="img" aria-label="' + creature.name + '"></span>';
         }
         const OWL_SHOP_ITEMS = [
-            { id:"writer_plumin",name:"Plumín",category:"Compañero",slot:"companion",cost:0,currency:"plumillas",icon:"🐦",desc:"El pequeño cronista de trazo a lápiz que te acompaña.",included:true },
+            { id:"writer_plumin",name:"Plumín",category:"Compañero",slot:"companion",cost:0,currency:"plumillas",icon:"🐦",desc:"El pequeño cronista que convierte ideas en historias.",included:true },
             { id:"writer_garabato",name:"Garabato",category:"Compañero",slot:"companion",cost:0,currency:"plumillas",icon:"🖍️",desc:"Un revoltijo alegre de tinta y lápiz.",included:true },
             { id:"writer_nube",name:"Nube",category:"Compañero",slot:"companion",cost:0,currency:"plumillas",icon:"☁️",desc:"Una criatura blandita que flota con cada idea.",included:true },
             { id:"writer_miga",name:"Miga",category:"Compañero",slot:"companion",cost:8,currency:"plumillas",icon:"🍃",desc:"Un brotecillo de cuaderno que celebra cada línea." },
             { id:"writer_chispa",name:"Chispa",category:"Compañero",slot:"companion",cost:10,currency:"plumillas",icon:"✨",desc:"Una llamita curiosa que salta de palabra en palabra." },
-            { id:"writer_tinta",name:"Tinta",category:"Compañero",slot:"companion",cost:12,currency:"plumillas",icon:"💧",desc:"Una criatura de tinta azul que acompaña cada página." },
+            { id:"writer_tinta",name:"Tinta",category:"Compañero",slot:"companion",cost:12,currency:"plumillas",icon:"💧",desc:"Una criatura curiosa que acompaña cada página." },
             { id:"writer_brote",name:"Brote",category:"Compañero",slot:"companion",cost:14,currency:"plumillas",icon:"🌱",desc:"Una hojita que crece con las historias." },
             { id:"writer_pompon",name:"Pompón",category:"Compañero",slot:"companion",cost:16,currency:"plumillas",icon:"🧶",desc:"El más mullido del gremio; se balancea al pensar." },
 
@@ -1065,35 +1074,6 @@
             ? `<svg class="owl-wearable slot-${item.slot}" viewBox="0 0 256 ${item.slot === 'face' ? '100' : item.slot === 'head' ? '112' : '150'}" role="img" aria-label="${escapeHTML(item.name)}" focusable="false">${OWL_ACCESSORY_ART[item.id]}</svg>`
             : '';
         const owlHomePieceMarkup = item => `<span class="home-piece home-piece-${item.slot}" role="img" aria-label="${escapeHTML(item.name)}" title="${escapeHTML(item.name)}">${item.icon}</span>`;
-        const owlPose = frame => `assets/plumin-poses-v3/pose-${String(frame).padStart(2, '0')}.webp`;
-        const owlSequence = (anchors, extraStart) => anchors.flatMap((anchor, index) => [
-            owlPose(anchor),
-            ...Array.from({ length: 4 }, (_, offset) => owlPose(extraStart + index * 4 + offset))
-        ]);
-        const OWL_FRAME_SEQUENCES = {
-            idle: [owlPose(4)],
-            think: owlSequence([1, 2, 3, 4], 17),
-            talk: owlSequence([5, 6, 7, 8], 33),
-            flap: owlSequence([9, 10, 11, 12], 49),
-            cheer: owlSequence([13, 14, 15, 16], 65)
-        };
-        const owlFrameCache = new Map();
-        const preloadOwlFrame = path => {
-            if (!owlFrameCache.has(path)) {
-                const image = new Image();
-                const loaded = new Promise(resolve => {
-                    image.onload = () => {
-                        const decoded = typeof image.decode === 'function' ? image.decode().catch(() => undefined) : Promise.resolve();
-                        decoded.then(() => resolve(true));
-                    };
-                    image.onerror = () => resolve(false);
-                });
-                image.src = path;
-                owlFrameCache.set(path, loaded.then(ok => ok ? path : null));
-            }
-            return owlFrameCache.get(path);
-        };
-        const preloadOwlSequence = async frames => (await Promise.all(frames.map(preloadOwlFrame))).filter(Boolean);
         const DEFAULT_OWL_STATE = {
             owned: ["skin_grafito", "cage_roble", "writer_plumin", "writer_garabato", "writer_nube"],
             equipped: { skin: "skin_grafito", companion: "writer_plumin", head: "", face: "", body: "", cage: "cage_roble", bookcase: "", lamp: "", plant: "", rug: "", desk: "", window: "" },
@@ -2702,46 +2682,53 @@
                 owlMotionMode = mode;
                 sprites.forEach(sprite => {
                     sprite.classList.remove('motion-flap', 'motion-talk', 'motion-think', 'motion-cheer', 'motion-sleep');
-                    if (mode !== 'idle') sprite.classList.add(`motion-${mode}`);
+                    if (mode !== 'idle') sprite.classList.add('motion-' + mode);
                 });
                 clearTimeout(owlMotionTimer);
                 clearInterval(owlFrameTimer);
                 const generation = ++owlMotionGeneration;
-                if ([...sprites].every(sprite => sprite.classList.contains("is-doodle"))) return;
-                const frames = OWL_FRAME_SEQUENCES[mode] || OWL_FRAME_SEQUENCES.idle;
-                preloadOwlSequence(frames).then(loadedFrames => {
-                    if (generation !== owlMotionGeneration || !loadedFrames.length) return;
-                    let frameIndex = 0;
-                    const showFrame = () => sprites.forEach(sprite => {
-                        const frame = sprite.querySelector('.owl-frame');
-                        if (frame) frame.src = loadedFrames[frameIndex];
-                        const progress = loadedFrames.length > 1 ? frameIndex / (loadedFrames.length - 1) : 0;
-                        const wave = Math.sin(progress * Math.PI * 2);
-                        const headAngle = mode === 'think' ? wave * 5 : mode === 'talk' ? wave * 2.4 : mode === 'flap' ? wave * 1.6 : wave * 3.2;
-                        const headX = mode === 'think' ? wave * 2.5 : mode === 'talk' ? wave * 1.2 : 0;
-                        const headY = mode === 'flap' ? Math.sin(progress * Math.PI * 4) * 1.5 : Math.abs(wave) * 1.2;
-                        const bodyAngle = mode === 'flap' ? wave * 1.8 : mode === 'talk' ? wave * .8 : 0;
-                        sprite.style.setProperty('--owl-head-angle', headAngle + 'deg');
-                        sprite.style.setProperty('--owl-head-x', headX + 'px');
-                        sprite.style.setProperty('--owl-head-y', headY + 'px');
-                        sprite.style.setProperty('--owl-body-angle', bodyAngle + 'deg');
+                const sequences = {
+                    idle: [0, 1, 0],
+                    flap: [2, 3],
+                    think: [4, 0, 4],
+                    talk: [5, 0, 5, 0, 5, 0],
+                    cheer: [6, 0, 6, 0],
+                    sleep: [7]
+                };
+                const frames = sequences[mode] || sequences.idle;
+                let frameIndex = 0;
+                const showFrame = () => sprites.forEach(sprite => {
+                    sprite.querySelectorAll('.pixel-companion-sheet').forEach(sheet => {
+                        const frame = frames[frameIndex];
+                        const column = frame % 4;
+                        const row = Math.floor(frame / 4);
+                        sheet.style.backgroundPosition = (column * 100 / 3) + '% ' + (row * 100) + '%';
                     });
-                    showFrame();
-                    if (mode === 'idle' || mode === 'sleep' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                    const frameDelay = mode === 'flap' ? 84 : mode === 'talk' ? 92 : 98;
-                    owlFrameTimer = setInterval(() => {
-                        if (frameIndex + 1 < loadedFrames.length) {
-                            frameIndex += 1;
-                            showFrame();
-                        } else if (mode === 'flap') {
-                            frameIndex = 0;
-                            showFrame();
-                        } else {
-                            clearInterval(owlFrameTimer);
-                            if (generation === owlMotionGeneration) ui.setOwlMotion('idle');
-                        }
-                    }, frameDelay);
                 });
+                const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (reducedMotion && mode !== 'sleep') {
+                    const idleFrames = sequences.idle;
+                    sprites.forEach(sprite => sprite.querySelectorAll('.pixel-companion-sheet').forEach(sheet => {
+                        sheet.style.backgroundPosition = '0% 0%';
+                    }));
+                    return;
+                }
+                showFrame();
+                if (mode === 'sleep') return;
+                const frameDelay = mode === 'idle' ? 1100 : mode === 'flap' ? 330 : 260;
+                owlFrameTimer = setInterval(() => {
+                    if (generation !== owlMotionGeneration) return clearInterval(owlFrameTimer);
+                    if (frameIndex + 1 < frames.length) {
+                        frameIndex += 1;
+                        showFrame();
+                    } else if (mode === 'idle' || mode === 'flap') {
+                        frameIndex = 0;
+                        showFrame();
+                    } else {
+                        clearInterval(owlFrameTimer);
+                        ui.setOwlMotion('idle');
+                    }
+                }, frameDelay);
             },
             renderOwl: () => {
                 state.owl = normalizeOwlState(state.owl);
@@ -2763,7 +2750,7 @@
                 });
                 document.querySelectorAll('.owl-sprite').forEach(sprite => {
                     sprite.classList.remove(...skinClasses);
-                    sprite.classList.add("is-doodle");
+                    sprite.classList.add("is-pixel-art");
                     if (skin?.cssClass) sprite.classList.add(skin.cssClass);
                     const overlays = ['head', 'face', 'body'].map(slot => selected(slot)).filter(item => item && OWL_ACCESSORY_ART[item.id]);
                     sprite.classList.add('has-frames');
@@ -2780,7 +2767,6 @@
                 ui.updateOwlHomeStatus();
                 room.renderHabitats();
                 ui.setOwlMotion('idle');
-                Object.values(OWL_FRAME_SEQUENCES).flat().forEach(preloadOwlFrame);
             },
 
             updateOwlHomeStatus: () => {
