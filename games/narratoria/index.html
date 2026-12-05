@@ -2191,7 +2191,7 @@
                 else state.tinteros -= item.cost;
                 state.owl.owned.push(id);
                 state.owl.equipped[item.slot] = id;
-                if (item.currency === 'plumillas') room.placeLegacy(item);
+                if (item.currency === 'plumillas' && item.slot !== 'companion') room.placeLegacy(item);
                 state.stats.items++;
                 if(state.stats.items >= 1) game.checkAchievement('a_shop_1');
                 if(state.stats.items >= 5) game.checkAchievement('a_shop_5');
@@ -2206,7 +2206,7 @@
                 state.owl = normalizeOwlState(state.owl);
                 if (!item || !state.owl.owned.includes(id)) return;
                 state.owl.equipped[item.slot] = id;
-                if (item.currency === 'plumillas') room.placeLegacy(item);
+                if (item.currency === 'plumillas' && item.slot !== 'companion') room.placeLegacy(item);
                 storage.save();
                 ui.renderOwl();
                 ui.renderShop();
