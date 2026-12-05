@@ -487,6 +487,25 @@
         .toast { background: var(--ink); color: #fff; padding: 15px 25px; border-radius: 30px; font-family: var(--font-ui); font-weight: bold; box-shadow: 0 6px 20px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 10px; animation: popIn 0.3s forwards, popOut 0.5s 3.5s forwards; }
         @keyframes popIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes popOut { to { opacity: 0; transform: translateY(-20px); } }
+
+        /* El editor ocupa la altura disponible en escritorio. */
+        @media (min-width: 901px) {
+            body:has(#screen-writing.active) { height: 100dvh; min-height: 0; padding: 10px; }
+            body:has(#screen-writing.active) #game-container { height: 100%; min-height: 0; }
+            #screen-writing.active { overflow: hidden; padding: 38px 24px 18px; min-height: 0; }
+            #screen-writing .writing-layout { min-height: 0; flex: 1; align-items: stretch; grid-template-columns: minmax(360px, .85fr) minmax(0, 1.15fr); gap: 20px; }
+            #screen-writing .writing-sidebar, #screen-writing .writing-layout > main { min-height: 0; overflow: auto; }
+            #screen-writing textarea { min-height: 100px; resize: none; padding: 14px; margin-bottom: 10px; }
+            #screen-writing .phase-header { margin-bottom: 8px; }
+            #screen-writing .instruction-box { padding: 12px; margin-bottom: 10px; }
+            #screen-writing .navigation-bar { flex-wrap: wrap; gap: 8px; }
+            #screen-writing .navigation-bar .btn { padding: 10px; font-size: .9rem; }
+        }
+        @media (max-height: 800px) and (min-width: 901px) {
+            .writing-sidebar .writer-companion { padding: 10px; }
+            .writing-sidebar .companion-dialogue { margin: 6px 0; }
+            .writing-codex > summary { min-height: 48px; }
+        }
     </style>
 </head>
 <body>
