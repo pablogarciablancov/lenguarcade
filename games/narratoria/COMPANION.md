@@ -1,22 +1,14 @@
-# Plumín: mascota y hogar evolutivo de Narratoria
+# Compañeros de escritura de Narratoria
 
-Narratoria ofrece ocho compañeros originales de trazo a lápiz: Plumín, Garabato, Nube, Miga, Chispa, Tinta, Brote y Pompón. Cada uno tiene una silueta y paleta propia, contorno doble e irregular y pequeñas marcas de boceto. El catálogo permite elegir entre criaturas libres y otras que se desbloquean con plumillas.
+Narratoria ofrece ocho compañeros animados en pixel art: Plumín, Garabato, Nube, Miga, Chispa, Tinta, Brote y Pompón. Los tres primeros están disponibles desde el principio. Los demás se desbloquean con plumillas en la tienda de compañeros. El personaje elegido aparece junto al editor en su sprite original, sobre el fondo del panel. La guía de cartas, misión y objetivos sigue siendo plegable.
 
-Los accesorios existentes siguen funcionando junto a skins, estudios y muebles. La selección de compañero se guarda en la misma ranura persistente; los perfiles previos conservan progreso y reciben tres compañeros iniciales.
-
-La guía narrativa permanece plegable y Plumín aparece una sola vez, grande y siempre visible en el lateral. Su escena es un escritorio nocturno con luz cálida, ventana, cuaderno y sus propias animaciones; los estudios comprables cambian la paleta del rincón. Al escribir, Plumín trabaja; al parar, levanta la cabeza y piensa, y tras una pausa larga se queda dormido. Las cinco páginas del manuscrito se llenan con las cinco fases de la historia. Cada fase evaluada añade una página al cuaderno de recuerdos y cinco plumillas; las fases ya premiadas no vuelven a pagar al reabrir una historia. Las plumillas mejoran el estudio y compran muebles; los tinteros siguen pagando skins y accesorios. El vínculo crece con las palabras nuevas acumuladas. Estudio, muebles, saldo y vínculo se guardan en el estado de Narratoria.
-
-La progresión toma como punto de partida la idea de acompañar la escritura de [Little Writer Desktop Companion](https://store.steampowered.com/app/4672770/Little_Writer_Desktop_Companion/), adaptada aquí al manuscrito por fases de Narratoria y a una economía propia para el hogar de Plumín.
+Cada fase evaluada concede cinco plumillas y registra un recuerdo, una sola vez por historia y fase. El vínculo crece con las palabras nuevas escritas, y el indicador del manuscrito muestra el progreso de las cinco fases. Se conservan el saldo, los compañeros elegidos y desbloqueados y la progresión de las partidas antiguas. La tienda solo ofrece compañeros y herramientas narrativas; se han retirado la habitación, la decoración, las jaulas y los muebles.
 
 ## Sprites pixel art
 
-Los ocho compañeros usan una lámina PNG independiente en `assets/writelings/`. Cada lámina mide 1024×512 px y contiene una cuadrícula de 4×2 fotogramas de 256×256 px. El orden es: reposo, parpadeo, escritura, escritura animada, pensamiento, diálogo, celebración y sueño.
-
-`writerCompanionMarkup(id)` inserta la lámina correspondiente y `ui.setOwlMotion()` cambia la posición del fondo para mostrar cada fotograma. La animación ambiental mueve unos píxeles el dibujo; la opción de movimiento reducido desactiva ese movimiento.
+Los ocho compañeros usan una lámina PNG independiente en `assets/writelings/`. Cada lámina mide 1024×512 px y contiene una cuadrícula de 4×2 fotogramas de 256×256 px. El orden es: reposo, parpadeo, escritura, escritura animada, pensamiento, diálogo, celebración y sueño. `ui.setOwlMotion()` cambia el fotograma y respeta la preferencia de movimiento reducido.
 
 ## Validación
 
-- `node games/narratoria/check-companion.mjs` comprueba las ocho láminas, sus dimensiones, la cuadrícula 4×2, las poses, los muebles y la progresión; también confirma que no quedan accesorios equipables.
-- `node scripts/check-syntax.mjs` valida el JavaScript.
-- En Narratoria, prueba reposo, escritura, saludo, celebración y cambio de fase; añade un mueble al estudio, recarga y comprueba que el hogar y el saldo permanecen.
-- Todos los cambios pertenecen a `games/narratoria/`.
+- `node games/narratoria/check-companion.mjs`: comprueba los atlas, las poses y la restauración de un guardado con datos del antiguo decorador.
+- En la tienda, elige otro compañero y abre una partida. Comprueba el saludo y la animación al escribir, abre la guía y verifica que se muestran las cartas y los objetivos. Tras completar una fase y recargar, comprueba el compañero seleccionado y el saldo.

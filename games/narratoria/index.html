@@ -316,57 +316,11 @@
         .writing-codex .side-panel { margin-top: 10px; max-height: min(68vh, 680px); overflow-y: auto; }
         .owl-pet-panel { margin-top: 18px; padding-top: 13px; border-top: 1px solid rgba(93,64,55,0.18); text-align: center; }
         .owl-pet-panel h3 { text-align: left; }
-        .owl-habitat {
-            --cage-ink: #80542e; --cage-back: #f3e1be; --cage-floor: #c49a61;
-            width: min(100%, 280px); height: 258px; position: relative; overflow: hidden; margin: 0 auto 9px;
-            border: 3px solid var(--cage-ink); border-radius: 18px 18px 12px 12px;
-            background: radial-gradient(ellipse at 50% 86%, rgba(255,255,255,0.9), transparent 65%), var(--cage-back);
-            box-shadow: inset 0 0 22px rgba(73,42,19,0.12), 0 5px 12px rgba(43,29,14,0.16);
-        }
-        .owl-habitat.cage-gremio { --cage-ink: #9a7226; --cage-back: #fff1c9; --cage-floor: #d7ae52; }
-        .owl-habitat.cage-jardin { --cage-ink: #52764b; --cage-back: #e6f0d8; --cage-floor: #79a45e; }
-        .owl-habitat.cage-noche { --cage-ink: #495278; --cage-back: #dce3f5; --cage-floor: #7d83a8; }
-        .habitat-dome { position: absolute; left: 8%; right: 8%; top: 12px; height: 125px; border: 2px solid var(--cage-ink); border-bottom: 0; border-radius: 120px 120px 0 0; opacity: 0.72; }
-        .habitat-perch { position: absolute; z-index: 1; left: 16%; right: 16%; bottom: 42px; height: 9px; border-radius: 10px; background: var(--cage-floor); box-shadow: 0 3px 4px rgba(43,29,14,0.18); }
-        .owl-writing-desk { position:absolute; z-index:3; left:8%; right:8%; bottom:48px; height:14px; border:1px solid #754a2b; border-radius:4px; background:linear-gradient(#c38b53,#895b34); box-shadow:0 3px 0 #624126; }
-        .owl-writing-desk::before,.owl-writing-desk::after { content:''; position:absolute; top:11px; width:7px; height:30px; background:#80532f; }
-        .owl-writing-desk::before { left:12%; } .owl-writing-desk::after { right:12%; }
-        .owl-desk-notebook { position:absolute; z-index:4; right:19%; bottom:55px; width:42px; height:27px; border:2px solid #596d4f; border-radius:3px; background:repeating-linear-gradient(0deg,#fff8e8 0 5px,#d9ceb2 6px 7px); box-shadow:0 2px 0 #43563c; transform:rotate(-5deg); }
-        .owl-desk-notebook::before { content:''; position:absolute; top:2px; bottom:2px; left:5px; border-left:1px solid #a98b5d; }
-        .habitat-owl { position: absolute; z-index: 2; left: 50%; bottom: 44px; width: 192px; height: 192px; transform: translateX(-50%); }
-        .habitat-bars { position: absolute; z-index: 3; inset: 13px 12px 28px; border-left: 2px solid color-mix(in srgb, var(--cage-ink) 75%, transparent); border-right: 2px solid color-mix(in srgb, var(--cage-ink) 75%, transparent); pointer-events: none; }
-        .habitat-bars::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 23%, color-mix(in srgb, var(--cage-ink) 62%, transparent) 24% 25%, transparent 26% 48%); }
-        .habitat-base { position: absolute; z-index: 4; bottom: 0; left: 0; right: 0; height: 31px; display: grid; place-items: center; background: linear-gradient(#e7c98f, var(--cage-floor)); border-top: 2px solid var(--cage-ink); color: #59401f; font-size: 1.1rem; }
+        .companion-portrait { width: min(100%, 220px); aspect-ratio: 1; margin: 0 auto; }
         .owl-greet { border: 1px solid rgba(138,109,31,0.48); border-radius: 999px; padding: 6px 12px; background: #fff9e9; color: var(--ink); font-weight: 800; cursor: pointer; }
         .owl-greet:hover { background: #f4e0a7; }
-        .owl-equipped-label { margin: 7px auto 0; max-width: 250px; color: var(--ink-light); font-size: 0.7rem; line-height: 1.4; }
-        .owl-home-status { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 5px auto 8px; color: var(--ink-light); font: 700 0.67rem/1.25 var(--font-ui); }
-        .owl-home-status strong { color: var(--ink); }
-        .owl-home-status .owl-feather-count { color: #795b24; white-space: nowrap; }
-        .owl-home-upgrade { border: 1px solid rgba(138,109,31,.35); border-radius: 99px; padding: 4px 8px; background: #fff7df; color: var(--ink); font: 800 .64rem var(--font-ui); cursor: pointer; white-space: nowrap; }
-        .owl-home-upgrade:disabled { opacity: .58; cursor: default; }
-        .owl-habitat { transition: width .3s ease, height .3s ease, background .35s ease, border-radius .35s ease; }
-        .owl-habitat.home-level-2 { width: min(100%, 310px); --cage-back: #f4e8d1; background: linear-gradient(180deg,#f8eddb 0 75%,#d7b681 75% 100%); border-radius: 14px; }
-        .owl-habitat.home-level-2 .habitat-dome { display: none; }
-        .owl-habitat.home-level-2 .habitat-bars { opacity: .26; }
-        .owl-habitat.home-level-3 { width: min(100%, 320px); height: 272px; background: linear-gradient(180deg,#d9e9e4 0 69%,#c49b66 69% 100%); border-radius: 13px; }
-        .owl-habitat.home-level-3 .habitat-dome { display: none; }
-        .owl-habitat.home-level-3 .habitat-bars { opacity: .16; }
-        .home-piece-window { top: 22px; left: 50%; width: 72px; height: 82px; border: 5px solid #8b6441; border-radius: 40px 40px 6px 6px; transform: translateX(-50%); background: linear-gradient(145deg,#b8dce8 0 49%,#f8e8b8 50%); box-shadow: 0 2px 5px #62482e55; font-size: 0; }
-        .home-piece-window::before, .home-piece-window::after { content: ''; position: absolute; background: #8b6441; }
-        .home-piece-window::before { width: 4px; top: 0; bottom: 0; left: calc(50% - 2px); }
-        .home-piece-window::after { height: 4px; left: 0; right: 0; top: 52%; }
-        .home-furnishing { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-        .owl-notebook { position:absolute; z-index:2; top:12px; right:8px; width:72px; min-height:58px; padding:5px 6px; border:2px solid #786340; border-radius:4px 8px 5px 4px; background:repeating-linear-gradient(0deg,#fff9e8 0 10px,#dfd4b7 11px 12px); box-shadow:2px 3px 0 #715636; transform:rotate(2deg); color:#493923; font:700 .52rem/1.25 var(--font-ui); }
-        .owl-notebook strong { display:block; margin-bottom:3px; color:#6e4b2c; font-size:.55rem; letter-spacing:.04em; text-transform:uppercase; }
-        .owl-notebook span { display:-webkit-box; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:3; font-weight:500; }
-        .home-piece { position: absolute; display: grid; place-items: center; width: 38px; height: 42px; border-radius: 12px; background: rgba(255,250,231,.72); box-shadow: 0 2px 5px rgba(61,42,21,.17); font-size: 1.42rem; line-height: 1; }
-        .home-piece-bookcase { left: 7%; bottom: 34px; }
-        .home-piece-lamp { right: 7%; top: 35%; }
-        .home-piece-plant { right: 6%; bottom: 31px; }
-        .home-piece-rug { left: 50%; bottom: 5px; width: 106px; height: 22px; border-radius: 50%; transform: translateX(-50%); font-size: 1rem; background: rgba(183,141,81,.5); }
-        .home-piece-desk { left: 4%; top: 47%; }
-        .furniture-preview { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 16px; background: linear-gradient(145deg,#fff7df,#e9d4a8); border: 2px solid rgba(138,109,31,.25); font-size: 2rem; }
+        .companion-progress { display: flex; justify-content: space-between; gap: 8px; margin: 5px 0 0; color: var(--ink-light); font: 700 0.72rem/1.3 var(--font-ui); }
+        .companion-progress strong { color: var(--ink); }
         .owl-shop-section { margin-top: 28px; padding-top: 18px; border-top: 2px solid rgba(138,109,31,0.25); }
         .store-subtitle { margin: 8px 0 12px; color: var(--ink); font: 700 1.25rem var(--font-title); }
         .owl-shop-layout { display: grid; grid-template-columns: minmax(220px, 270px) 1fr; gap: 16px; align-items: start; margin-top: 14px; }
@@ -375,11 +329,6 @@
         .owl-shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
         .owl-shop-card { display: flex; flex-direction: column; padding: 13px; border: 1px solid rgba(138,109,31,0.35); border-radius: 12px; background: rgba(255,255,255,0.78); box-shadow: 0 3px 8px rgba(43,29,14,0.08); }
         .owl-item-preview { position: relative; width: 84px; height: 84px; display: grid; place-items: center; align-self: center; margin-bottom: 7px; border-radius: 18px; background: #f7ecd3; border: 1px solid rgba(138,109,31,0.2); font-size: 2.2rem; overflow: hidden; }
-        .owl-preview-sprite { width: 62px; height: 62px; background: url("assets/plumin-frames-60/idle-001.webp") no-repeat center / contain; }
-        .cage-preview { width: 58px; height: 48px; display: grid; place-items: center; border: 1px solid rgba(255,239,200,.42); border-bottom: 5px solid #805b3d; border-radius: 9px 9px 4px 4px; background: radial-gradient(circle at 72% 30%,#f1d99d 0 8%,transparent 9%),linear-gradient(180deg,#263953 0 67%,#9c7048 68%); box-shadow: 0 4px 8px rgba(42,30,23,.18); font-size: 1.45rem; }
-        .cage-preview.cage-gremio { border-color: #bd974d; background: radial-gradient(circle at 72% 30%,#ffe4a8 0 9%,transparent 10%),linear-gradient(180deg,#45364a 0 67%,#ae7845 68%); }
-        .cage-preview.cage-jardin { border-color: #658463; background: radial-gradient(circle at 72% 30%,#f6e5ad 0 8%,transparent 9%),linear-gradient(180deg,#345246 0 67%,#92724d 68%); }
-        .cage-preview.cage-noche { border-color: #626f9d; background: radial-gradient(circle at 72% 30%,#ced5ff 0 8%,transparent 9%),linear-gradient(180deg,#222c4a 0 67%,#5f5167 68%); }
         .owl-item-category { color: var(--gold-dark); text-transform: uppercase; font: 700 0.62rem var(--font-ui); letter-spacing: 0.08em; }
         .owl-shop-card h4 { margin: 3px 0 4px; font: 700 0.92rem var(--font-ui); color: var(--ink); }
         .owl-shop-card p { flex: 1; margin-bottom: 10px; color: var(--ink-light); font: 0.75rem/1.4 var(--font-ui); }
@@ -396,7 +345,6 @@
         .manuscript-page-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #b08253, #d4af37); transition: width 0.25s ease; }
         .manuscript-page.completed .manuscript-page-fill { background: linear-gradient(90deg, #4c8c63, #8fbd76); }
 
-        /* Plumín toma el papel de compañero de escritorio, no de mascota enjaulada. */
         .writing-sidebar .writer-companion {
             position: relative; overflow: hidden; padding: 14px; color: #f8edcf;
             border: 1px solid rgba(232,194,117,.66); border-radius: 17px;
@@ -407,60 +355,18 @@
             content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .42;
             background: radial-gradient(1px 1px at 13% 11%,#fff0c1 98%,transparent), radial-gradient(1px 1px at 38% 18%,#fff0c1 98%,transparent), radial-gradient(1px 1px at 91% 18%,#fff0c1 98%,transparent), radial-gradient(1px 1px at 72% 31%,#fff0c1 98%,transparent);
         }
-        .writing-sidebar .companion-heading,.writing-sidebar .owl-home-status,.writing-sidebar .owl-habitat,
-        .writing-sidebar .companion-dialogue,.writing-sidebar .owl-equipped-label,.writing-sidebar .room-actions,
+        .writing-sidebar .companion-heading,.writing-sidebar .companion-progress,.writing-sidebar .companion-portrait,
+        .writing-sidebar .companion-dialogue,.writing-sidebar .owl-greet,
         .writing-sidebar .manuscript-label,.writing-sidebar .manuscript-pages { position: relative; z-index: 1; }
         .writing-sidebar .companion-name { color: #fff3d4; font-family: var(--font-title); font-size: .96rem; }
         .writing-sidebar .companion-status { color: #f2ce87; padding: 4px 7px; border: 1px solid rgba(242,206,135,.28); border-radius: 999px; background: rgba(15,20,31,.38); }
-        .writing-sidebar .owl-home-status { color: #e0d4b8; }
-        .writing-sidebar .owl-home-status strong { color: #fff2d1; }
-        .writing-sidebar .owl-home-status .owl-feather-count { color: #ffdc8c; }
-        .writing-sidebar .owl-home-upgrade { color: #fff1ce; border-color: rgba(242,206,135,.4); background: rgba(104,76,45,.75); }
-        .writing-sidebar .owl-home-upgrade:disabled { color: #c4bcae; background: rgba(51,53,64,.78); }
+        .writing-sidebar .companion-progress { color: #e0d4b8; }
+        .writing-sidebar .companion-progress strong { color: #fff2d1; }
         .writing-sidebar .companion-dialogue { color: #f0e5ce; }
-        .writing-sidebar .owl-equipped-label { color: #c7c0b5; }
         .writing-sidebar .owl-greet { color: #fff0cc; border-color: rgba(245,204,128,.45); background: rgba(70,62,70,.85); }
         .writing-sidebar .owl-greet:hover { background: #66503e; }
         .writing-sidebar .manuscript-label { color: #e6d9bb; }
         .writing-sidebar .manuscript-page { background: rgba(250,238,211,.2); }
-        .writing-sidebar .owl-habitat {
-            --cage-ink: #aa825a; --cage-back: #39435a; --cage-floor: #845a3b;
-            width: 100%; height: 224px; border: 1px solid rgba(242,207,146,.44); border-radius: 13px;
-            background: radial-gradient(ellipse at 68% 67%,rgba(255,192,105,.33),transparent 30%), linear-gradient(180deg,#27344b 0%,#3a3b52 55%,#74553e 56%,#4f3d37 100%);
-            box-shadow: inset 0 0 25px rgba(10,12,22,.35), 0 5px 16px rgba(10,12,22,.26);
-        }
-        .writing-sidebar .owl-habitat::before {
-            content: ''; position: absolute; z-index: 0; top: 13px; left: 13px; width: 76px; height: 83px;
-            border: 4px solid #80634d; border-bottom-width: 6px; border-radius: 44px 44px 5px 5px;
-            background: radial-gradient(circle at 72% 25%,#f2dfad 0 8%,transparent 9%), radial-gradient(1px 1px at 21% 25%,#fff4cf 98%,transparent), radial-gradient(1px 1px at 48% 17%,#fff4cf 98%,transparent), radial-gradient(1px 1px at 40% 54%,#fff4cf 98%,transparent), linear-gradient(180deg,#17263e,#59657b 100%);
-            box-shadow: 0 0 15px rgba(246,190,103,.13), inset 0 0 12px rgba(10,15,28,.32);
-        }
-        .writing-sidebar .owl-habitat::after {
-            content: ''; position: absolute; z-index: 1; top: 20px; right: 1px; width: 92px; height: 123px;
-            border-radius: 50%; background: radial-gradient(ellipse,rgba(255,196,110,.25),rgba(255,173,88,.08) 43%,transparent 72%);
-        }
-        .writing-sidebar .owl-habitat:has(.home-piece-window)::before { opacity: 0; }
-        .writing-sidebar .owl-habitat:has(.home-piece-lamp)::after { opacity: .48; }
-        .writing-sidebar .habitat-dome,.writing-sidebar .habitat-perch,.writing-sidebar .habitat-bars,.writing-sidebar .habitat-base { display: none; }
-        .writing-sidebar .owl-writing-desk { z-index: 5; left: 7%; right: 7%; bottom: 28px; height: 12px; border-color: #543c32; background: linear-gradient(#bd8d5a,#79513a); box-shadow: 0 4px 0 #49352e, 0 8px 13px rgba(15,12,20,.36); }
-        .writing-sidebar .owl-writing-desk::before,.writing-sidebar .owl-writing-desk::after { top: 9px; height: 24px; background: linear-gradient(90deg,#654532,#956642); }
-        .writing-sidebar .owl-desk-notebook { z-index: 6; right: 19%; bottom: 35px; width: 46px; height: 29px; border-color: #76634d; background: repeating-linear-gradient(0deg,#fff3d3 0 5px,#d8c6a2 6px 7px); box-shadow: 0 2px 0 #4c443a, 0 0 12px rgba(255,221,159,.28); }
-        .writing-sidebar .owl-writing-desk,.writing-sidebar .owl-desk-notebook { display: none; }
-        .writing-sidebar .habitat-owl { z-index: 4; left: 50%; bottom: 0; width: 100%; height: 100%; transform: translateX(-50%); }
-        .writing-sidebar .owl-notebook { z-index: 2; top: 12px; right: 12px; width: 94px; min-height: 48px; padding: 6px 7px; color: #f5e8cb; border: 1px solid rgba(243,211,157,.35); border-radius: 8px; background: rgba(27,31,43,.78); box-shadow: 0 4px 10px rgba(10,12,20,.24); transform: rotate(1deg); }
-        .writing-sidebar .owl-notebook strong { color: #f3cf86; }
-        .writing-sidebar .home-piece { z-index: 2; width: 34px; height: 36px; border: 1px solid rgba(255,236,191,.18); border-radius: 9px; background: rgba(29,31,42,.66); box-shadow: 0 3px 7px rgba(10,12,18,.2); font-size: 1.18rem; }
-        .writing-sidebar .home-piece-bookcase { left: 7%; bottom: 30px; }
-        .writing-sidebar .home-piece-lamp { right: 12%; top: 44%; background: rgba(117,81,48,.46); }
-        .writing-sidebar .home-piece-plant { right: 5%; bottom: 29px; }
-        .writing-sidebar .home-piece-window { z-index: 2; top: 16px; left: 17px; width: 68px; height: 75px; }
-        .writing-sidebar .owl-habitat.home-level-2 { width: 100%; height: 236px; border-radius: 13px; background: radial-gradient(ellipse at 68% 67%,rgba(255,192,105,.33),transparent 30%), linear-gradient(180deg,#302e43 0%,#5a4351 55%,#946746 56%,#5b4135 100%); }
-        .writing-sidebar .owl-habitat.home-level-3 { width: 100%; height: 246px; border-radius: 13px; background: radial-gradient(ellipse at 68% 67%,rgba(255,214,139,.37),transparent 30%), linear-gradient(180deg,#293d4b 0%,#3c5660 55%,#876644 56%,#4e4437 100%); }
-        .writing-sidebar .owl-habitat.cage-gremio { --cage-ink:#bd974d; background: radial-gradient(ellipse at 68% 67%,rgba(255,204,112,.36),transparent 30%),linear-gradient(180deg,#40334a 0%,#614752 55%,#a97545 56%,#654538 100%); }
-        .writing-sidebar .owl-habitat.cage-jardin { --cage-ink:#658463; background: radial-gradient(ellipse at 68% 67%,rgba(255,213,140,.28),transparent 30%),linear-gradient(180deg,#2c4848 0%,#4e6553 55%,#92724d 56%,#4e4437 100%); }
-        .writing-sidebar .owl-habitat.cage-noche { --cage-ink:#626f9d; background: radial-gradient(ellipse at 68% 67%,rgba(183,190,255,.25),transparent 30%),linear-gradient(180deg,#1d2944 0%,#303751 55%,#60516b 56%,#393446 100%); }
-        .writing-sidebar .writer-companion.is-writing .owl-writing-desk { box-shadow: 0 4px 0 #49352e, 0 8px 18px rgba(255,180,90,.32); }
-        .writing-sidebar .writer-companion.is-thinking .owl-desk-notebook { transform: rotate(-2deg) translateY(-2px); }
         .writing-sidebar .writer-companion.is-sleeping .owl-sprite::after { content: 'z  Z'; position: absolute; top: 4%; right: 12%; color: #ffdfa0; font: 900 18px/1 var(--font-ui); text-shadow: 0 2px 5px rgba(10,12,20,.65); animation: plumin-dream 2.2s ease-in-out infinite; }
         @keyframes plumin-dream { 0%,100% { opacity: .25; transform: translate(0,5px) scale(.8); } 50% { opacity: 1; transform: translate(4px,-5px) scale(1.05); } }
         @media (max-width: 550px) {
@@ -581,9 +487,26 @@
         .toast { background: var(--ink); color: #fff; padding: 15px 25px; border-radius: 30px; font-family: var(--font-ui); font-weight: bold; box-shadow: 0 6px 20px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 10px; animation: popIn 0.3s forwards, popOut 0.5s 3.5s forwards; }
         @keyframes popIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes popOut { to { opacity: 0; transform: translateY(-20px); } }
+
+        /* El editor ocupa la altura disponible en escritorio. */
+        @media (min-width: 901px) {
+            body:has(#screen-writing.active) { height: 100dvh; min-height: 0; padding: 10px; }
+            body:has(#screen-writing.active) #game-container { height: 100%; min-height: 0; }
+            #screen-writing.active { overflow: hidden; padding: 38px 24px 18px; min-height: 0; }
+            #screen-writing .writing-layout { min-height: 0; flex: 1; align-items: stretch; grid-template-columns: minmax(360px, .85fr) minmax(0, 1.15fr); gap: 20px; }
+            #screen-writing .writing-sidebar, #screen-writing .writing-layout > main { min-height: 0; overflow: auto; }
+            #screen-writing textarea { min-height: 100px; resize: none; padding: 14px; margin-bottom: 10px; }
+            #screen-writing .phase-header { margin-bottom: 8px; }
+            #screen-writing .instruction-box { padding: 12px; margin-bottom: 10px; }
+            #screen-writing .navigation-bar { flex-wrap: wrap; gap: 8px; }
+            #screen-writing .navigation-bar .btn { padding: 10px; font-size: .9rem; }
+        }
+        @media (max-height: 800px) and (min-width: 901px) {
+            .writing-sidebar .writer-companion { padding: 10px; }
+            .writing-sidebar .companion-dialogue { margin: 6px 0; }
+            .writing-codex > summary { min-height: 48px; }
+        }
     </style>
-    <link rel="stylesheet" href="room.css">
-    <script src="room.js"></script>
 </head>
 <body>
 
@@ -672,24 +595,13 @@
         <section id="screen-writing" class="screen">
             <div class="progress-container" id="progress-bar"></div>
             <div class="writing-layout">
-                <aside class="writing-sidebar" aria-label="Plumín y guía de escritura">
-                        <div class="writer-companion owl-pet-panel" id="writer-companion" aria-label="Plumín, tu compañero de escritura">
+                <aside class="writing-sidebar" aria-label="Compañero y guía de escritura">
+                        <div class="writer-companion owl-pet-panel" id="writer-companion" aria-label="Tu compañero de escritura">
                             <div class="companion-heading"><strong class="companion-name">Plumín · escritor nocturno</strong><span class="companion-status" id="companion-status">Esperando ideas</span></div>
-                            <div class="owl-home-status"><span>Estudio <strong id="writing-home-level">1</strong> · vínculo <strong id="writing-bond-level">1</strong></span><span class="owl-feather-count">🪶 <strong id="writing-feathers">0</strong></span><button class="owl-home-upgrade" id="writing-home-upgrade" onclick="game.upgradeOwlHome()">Mejorar</button></div>
-                            <div class="owl-habitat cage-roble home-level-1" id="writing-owl-habitat" aria-label="Estudio de escritura de Plumín">
-                                <div class="habitat-dome"></div>
-                                <div class="habitat-perch" aria-hidden="true"></div>
-                                <div class="owl-writing-desk" id="owl-writing-desk" aria-label="Escritorio de Plumín"></div>
-                                <div class="owl-desk-notebook" id="owl-desk-notebook" aria-label="Cuaderno abierto sobre el escritorio"></div>
-                                <div class="home-furnishing" aria-label="Muebles del hogar"></div>
-                                <div class="owl-notebook" id="owl-notebook" aria-label="Cuaderno de recuerdos de Plumín"><strong>Cuaderno</strong><span id="owl-last-memory" aria-live="polite">Esperando nuestra primera escena</span></div>
-                                <div class="habitat-owl"><span class="owl-sprite" id="plumin-writing-sprite"></span></div>
-                                <div class="habitat-bars"></div>
-                                <div class="habitat-base">🌿</div>
-                            </div>
+                            <div class="companion-progress"><span>Vínculo <strong id="writing-bond-level">1</strong></span><span>Plumillas: <strong id="writing-feathers">0</strong> 🪶</span></div>
+                            <div class="companion-portrait"><span class="owl-sprite" id="plumin-writing-sprite"></span></div>
                             <p class="companion-dialogue" id="companion-dialogue" aria-live="polite"></p>
-                            <p class="owl-equipped-label" id="writing-owl-equipped"></p>
-                            <div class="room-actions"><button class="owl-greet" onclick="ui.greetOwl()">Saludar</button><button class="owl-greet" onclick="room.open()">Decorar habitación</button></div>
+                            <button class="owl-greet" onclick="ui.greetOwl()">Saludar</button>
                             <div class="manuscript-label"><span>Libro de Plumín</span><span id="manuscript-count">0 de 5 páginas</span></div>
                             <div class="manuscript-pages" id="manuscript-pages" role="progressbar" aria-label="Progreso del manuscrito" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
                         </div>
@@ -757,20 +669,13 @@
             <h3 class="store-subtitle">Herramientas narrativas</h3>
             <div class="shop-grid" id="shop-container"></div>
             <div class="owl-shop-section">
-                <h3 class="store-subtitle">Compañeros y estudio</h3>
-                <p class="teacher-small">Elige a tu compañero y personaliza el rincón de escritura con muebles y elementos del estudio.</p>
+                <h3 class="store-subtitle">Compañeros de escritura</h3>
+                <p class="teacher-small">Elige quién te acompaña al escribir. Puedes desbloquear más compañeros con las plumillas que ganas al completar fases.</p>
                 <div class="owl-shop-layout">
                     <div class="owl-shop-showcase">
-                        <h4>El estudio de Plumín</h4>
-                        <div class="owl-home-status"><span>Estudio <strong id="shop-home-level">1</strong> · vínculo <strong id="shop-bond-level">1</strong></span><span class="owl-feather-count">🪶 <strong id="shop-feathers">0</strong></span><button class="owl-home-upgrade" id="shop-home-upgrade" onclick="game.upgradeOwlHome()">Mejorar</button></div>
-                        <div class="owl-habitat cage-roble home-level-1" id="shop-owl-habitat" aria-label="Estudio de escritura de Plumín">
-                            <div class="habitat-dome"></div><div class="habitat-perch"></div>
-                            <div class="home-furnishing" aria-label="Muebles del hogar"></div>
-                            <div class="habitat-owl"><span class="owl-sprite" id="plumin-shop-sprite"></span></div>
-                            <div class="habitat-bars"></div><div class="habitat-base">🌿</div>
-                        </div>
-                        <p class="owl-equipped-label" id="shop-owl-equipped"></p>
-                        <div class="room-actions"><button class="owl-greet" onclick="ui.greetOwl()">Saludar</button><button class="owl-greet" onclick="room.open()">Decorar habitación</button></div>
+                        <h4 class="companion-name">Plumín · compañero de escritura</h4>
+                        <div class="companion-progress"><span>Vínculo <strong id="shop-bond-level">1</strong></span><span>Plumillas: <strong id="shop-feathers">0</strong> 🪶</span></div>
+                        <div class="companion-portrait"><span class="owl-sprite" id="plumin-shop-sprite"></span></div>
                     </div>
                     <div class="owl-shop-grid" id="owl-shop-container"></div>
                 </div>
@@ -1002,31 +907,19 @@
             return '<span class="pixel-companion-sheet" data-companion="' + id + '" role="img" aria-label="' + creature.name + '"></span>';
         }
         const OWL_SHOP_ITEMS = [
-            { id:"writer_plumin",name:"Plumín",category:"Compañero",slot:"companion",cost:0,currency:"plumillas",icon:"🐦",desc:"El pequeño cronista que convierte ideas en historias.",included:true },
-            { id:"writer_garabato",name:"Garabato",category:"Compañero",slot:"companion",cost:0,currency:"plumillas",icon:"🖍️",desc:"Un revoltijo alegre de tinta y lápiz.",included:true },
-            { id:"writer_nube",name:"Nube",category:"Compañero",slot:"companion",cost:0,currency:"plumillas",icon:"☁️",desc:"Una criatura blandita que flota con cada idea.",included:true },
-            { id:"writer_miga",name:"Miga",category:"Compañero",slot:"companion",cost:8,currency:"plumillas",icon:"🍃",desc:"Un brotecillo de cuaderno que celebra cada línea." },
-            { id:"writer_chispa",name:"Chispa",category:"Compañero",slot:"companion",cost:10,currency:"plumillas",icon:"✨",desc:"Una llamita curiosa que salta de palabra en palabra." },
-            { id:"writer_tinta",name:"Tinta",category:"Compañero",slot:"companion",cost:12,currency:"plumillas",icon:"💧",desc:"Una criatura curiosa que acompaña cada página." },
-            { id:"writer_brote",name:"Brote",category:"Compañero",slot:"companion",cost:14,currency:"plumillas",icon:"🌱",desc:"Una hojita que crece con las historias." },
-            { id:"writer_pompon",name:"Pompón",category:"Compañero",slot:"companion",cost:16,currency:"plumillas",icon:"🧶",desc:"El más mullido del gremio; se balancea al pensar." },
-
-            { id: "cage_roble", name: "Escritorio del roble", category: "Estudio", slot: "cage", cost: 0, icon: "🪵", cssClass: "cage-roble", desc: "El rincón cálido donde Plumín empieza sus libros.", included: true },
-            { id: "cage_jardin", name: "Invernadero de cuentos", category: "Estudio", slot: "cage", cost: 60, icon: "🌿", cssClass: "cage-jardin", desc: "Un estudio entre hojas, luz verde y páginas nuevas." },
-            { id: "cage_gremio", name: "Salón del Gremio", category: "Estudio", slot: "cage", cost: 75, icon: "✨", cssClass: "cage-gremio", desc: "Un escritorio de escriba iluminado por faroles." },
-            { id: "cage_noche", name: "Escritorio bajo las estrellas", category: "Estudio", slot: "cage", cost: 80, icon: "🌌", cssClass: "cage-noche", desc: "Una mesa junto a la ventana para escribir de noche." },
-            { id: "home_bookcase", name: "Estante de cuentos", category: "Mueble", slot: "bookcase", cost: 4, currency: "plumillas", icon: "📚", desc: "Un lugar para guardar las historias que escribimos." },
-            { id: "home_lamp", name: "Farol de lectura", category: "Mueble", slot: "lamp", cost: 3, currency: "plumillas", icon: "🏮", desc: "Una luz cálida para las ideas nocturnas." },
-            { id: "home_plant", name: "Hiedra del bosque", category: "Mueble", slot: "plant", cost: 5, currency: "plumillas", icon: "🪴", desc: "Un rincón verde que crece con Plumín." },
-            { id: "home_rug", name: "Alfombra de plumas", category: "Mueble", slot: "rug", cost: 4, currency: "plumillas", icon: "🪶", desc: "Suave para las pausas entre capítulos." },
-            { id: "home_desk", name: "Escritorio de nogal", category: "Mueble", slot: "desk", cost: 6, currency: "plumillas", icon: "🪑", desc: "La mesa donde Plumín prepara su próxima página." },
-            { id: "home_window", name: "Ventana de las historias", category: "Mueble", slot: "window", cost: 5, currency: "plumillas", icon: "🪟", desc: "Una ventana al mundo que estamos inventando." }
+            { id:"writer_plumin",name:"Plumín",category:"Compañero",slot:"companion",cost:0,icon:"🐦",desc:"El pequeño cronista que convierte ideas en historias.",included:true },
+            { id:"writer_garabato",name:"Garabato",category:"Compañero",slot:"companion",cost:0,icon:"🖍️",desc:"Un revoltijo alegre de tinta y lápiz.",included:true },
+            { id:"writer_nube",name:"Nube",category:"Compañero",slot:"companion",cost:0,icon:"☁️",desc:"Una criatura blandita que flota con cada idea.",included:true },
+            { id:"writer_miga",name:"Miga",category:"Compañero",slot:"companion",cost:8,icon:"🍃",desc:"Un brotecillo de cuaderno que celebra cada línea." },
+            { id:"writer_chispa",name:"Chispa",category:"Compañero",slot:"companion",cost:10,icon:"✨",desc:"Una llamita curiosa que salta de palabra en palabra." },
+            { id:"writer_tinta",name:"Tinta",category:"Compañero",slot:"companion",cost:12,icon:"💧",desc:"Una criatura curiosa que acompaña cada página." },
+            { id:"writer_brote",name:"Brote",category:"Compañero",slot:"companion",cost:14,icon:"🌱",desc:"Una hojita que crece con las historias." },
+            { id:"writer_pompon",name:"Pompón",category:"Compañero",slot:"companion",cost:16,icon:"🧶",desc:"El más mullido del gremio; se balancea al pensar." }
         ];
-        const owlHomePieceMarkup = item => `<span class="home-piece home-piece-${item.slot}" role="img" aria-label="${escapeHTML(item.name)}" title="${escapeHTML(item.name)}">${item.icon}</span>`;
         const DEFAULT_OWL_STATE = {
-            owned: ["cage_roble", "writer_plumin", "writer_garabato", "writer_nube"],
-            equipped: { companion: "writer_plumin", cage: "cage_roble", bookcase: "", lamp: "", plant: "", rug: "", desk: "", window: "" },
-            coins: 0, homeLevel: 1, totalWordsWritten: 0, rewardLedgers: {}, phaseRewardLedgers: {}, memories: []
+            owned: ["writer_plumin", "writer_garabato", "writer_nube"],
+            equipped: { companion: "writer_plumin" },
+            coins: 0, totalWordsWritten: 0, rewardLedgers: {}, phaseRewardLedgers: {}, memories: []
         };
 
         const tcgThemes = {
@@ -1148,7 +1041,7 @@
             totalStories: 0,
             totalWords: 0,
             inventory: { pluma: 0, pocion: 0 },
-            owl: { owned: ["cage_roble", "writer_plumin"], equipped: { companion: "writer_plumin", cage: "cage_roble" } },
+            owl: DEFAULT_OWL_STATE,
             bonusPoints: 0,
             finalReport: null,
             sessionId: "",
@@ -1165,17 +1058,12 @@
         function normalizeOwlState(raw = {}) {
             const owned = Array.isArray(raw?.owned) ? raw.owned.filter(id => OWL_SHOP_ITEMS.some(item => item.id === id)) : [];
             const safeOwned = [...new Set([...DEFAULT_OWL_STATE.owned, ...owned])];
-            const equipped = { ...DEFAULT_OWL_STATE.equipped, ...(raw?.equipped || {}) };
-            Object.entries(equipped).forEach(([slot, id]) => {
-                const item = OWL_SHOP_ITEMS.find(candidate => candidate.id === id);
-                if (id && (!item || item.slot !== slot || !safeOwned.includes(id))) equipped[slot] = DEFAULT_OWL_STATE.equipped[slot] || '';
-            });
+            const selected = raw?.equipped?.companion;
+            const equipped = { companion: safeOwned.includes(selected) ? selected : DEFAULT_OWL_STATE.equipped.companion };
             const source = raw && typeof raw === 'object' ? raw : {};
             return {
                 owned: safeOwned, equipped,
-                room: normalizeRoom(source.room, equipped, safeOwned),
                 coins: Math.max(0, Math.floor(Number(source.coins) || 0)),
-                homeLevel: Math.min(3, Math.max(1, Math.floor(Number(source.homeLevel) || 1))),
                 totalWordsWritten: Math.max(0, Math.floor(Number(source.totalWordsWritten) || 0)),
                 rewardLedgers: Object.fromEntries(Object.entries(source.rewardLedgers && typeof source.rewardLedgers === 'object' ? source.rewardLedgers : {})
                     .filter(([id, words]) => id && id !== '__proto__' && id !== 'constructor' && id.length < 200 && Array.isArray(words))
@@ -1200,7 +1088,7 @@
         function mergeOwlProgress(currentRaw, historicalRaw) {
             const current = normalizeOwlState(currentRaw);
             const historical = normalizeOwlState(historicalRaw);
-            const currentHasProgress = current.room.edited || current.totalWordsWritten > 0 || current.coins > 0 || current.homeLevel > 1 || current.owned.length > DEFAULT_OWL_STATE.owned.length;
+            const currentHasProgress = current.totalWordsWritten > 0 || current.coins > 0 || current.owned.length > DEFAULT_OWL_STATE.owned.length;
             const primary = currentHasProgress ? current : historical;
             const rewardLedgers = { ...historical.rewardLedgers };
             Object.entries(current.rewardLedgers).forEach(([storyId, words]) => {
@@ -2084,27 +1972,7 @@
                     owl.totalWordsWritten += highest - previous;
                     storage.save();
                 }
-                ui.updateOwlHomeStatus();
-            },
-
-            upgradeOwlHome: () => {
-                state.owl = normalizeOwlState(state.owl);
-                const owl = state.owl;
-                if (owl.homeLevel >= 3) {
-                    ui.showToast('El estudio de Plumín ya está en su mejor versión.', '🏡');
-                    return;
-                }
-                const cost = owl.homeLevel === 1 ? 8 : 18;
-                if (owl.coins < cost) {
-                    ui.showToast(`A Plumín le faltan ${cost - owl.coins} plumillas para ampliar su casa.`, '🪶');
-                    return;
-                }
-                owl.coins -= cost;
-                owl.homeLevel += 1;
-                storage.save();
-                ui.renderOwl();
-                ui.renderOwlShop();
-                ui.showToast(owl.homeLevel === 2 ? '¡El estudio ya tiene una habitación!' : '¡Plumín ya tiene su propio escritorio entre las ramas!', '🏡');
+                ui.updateOwlProgress();
             },
 
             buyOwlItem: (id) => {
@@ -2112,35 +1980,31 @@
                 if (!item || item.included) return;
                 state.owl = normalizeOwlState(state.owl);
                 if (state.owl.owned.includes(id)) { game.equipOwlItem(id); return; }
-                const balance = item.currency === 'plumillas' ? state.owl.coins : state.tinteros;
-                if (balance < item.cost) {
-                    ui.showToast(item.currency === 'plumillas' ? "A Plumín le faltan plumillas para ese mueble." : "A Plumín le encanta, pero aún faltan tinteros.", item.currency === 'plumillas' ? '🪶' : '✒️');
+                if (state.owl.coins < item.cost) {
+                    ui.showToast('Aún no tienes suficientes plumillas para este compañero.', '🪶');
                     return;
                 }
-                if (item.currency === 'plumillas') state.owl.coins -= item.cost;
-                else state.tinteros -= item.cost;
+                state.owl.coins -= item.cost;
                 state.owl.owned.push(id);
-                state.owl.equipped[item.slot] = id;
-                if (item.currency === 'plumillas' && item.slot !== 'companion') room.placeLegacy(item);
+                state.owl.equipped.companion = id;
                 state.stats.items++;
                 if(state.stats.items >= 1) game.checkAchievement('a_shop_1');
                 if(state.stats.items >= 5) game.checkAchievement('a_shop_5');
                 storage.save();
                 ui.renderOwl();
                 ui.renderShop();
-                ui.showToast(`¡${item.name} ya es de Plumín!`, item.icon);
+                ui.showToast(`¡${item.name} se une a tu aventura!`, item.icon);
             },
 
             equipOwlItem: (id) => {
                 const item = OWL_SHOP_ITEMS.find(candidate => candidate.id === id);
                 state.owl = normalizeOwlState(state.owl);
                 if (!item || !state.owl.owned.includes(id)) return;
-                state.owl.equipped[item.slot] = id;
-                if (item.currency === 'plumillas' && item.slot !== 'companion') room.placeLegacy(item);
+                state.owl.equipped.companion = id;
                 storage.save();
                 ui.renderOwl();
                 ui.renderShop();
-                ui.showToast(`Plumín ya lleva: ${item.name}.`, item.icon);
+                ui.showToast(`${item.name} te acompaña desde ahora.`, item.icon);
             },
 
             useItem: (id) => {
@@ -2247,7 +2111,7 @@
                 eco.addXP(10);
                 eco.addTinteros(5);
                 if (earnedPhaseReward) {
-                    ui.updateOwlHomeStatus();
+                    ui.updateOwlProgress();
                     ui.renderOwlShop();
                     ui.showToast(`«${phase.name}» guardada en el cuaderno · Plumín gana 5 🪶 · +10 XP · +5 ✒️`, '📖');
                 }
@@ -2681,57 +2545,32 @@
             },
             renderOwl: () => {
                 state.owl = normalizeOwlState(state.owl);
-                const equipped = state.owl.equipped;
-                const selected = slot => OWL_SHOP_ITEMS.find(item => item.id === equipped[slot]);
-                const companionItem = selected("companion") || OWL_SHOP_ITEMS.find(item => item.id === "writer_plumin");
-                const cage = selected("cage");
-                document.querySelectorAll('.owl-habitat').forEach(habitat => {
-                    habitat.classList.remove(...OWL_SHOP_ITEMS.filter(item => item.slot === 'cage').map(item => item.cssClass));
-                    habitat.classList.add(cage?.cssClass || 'cage-roble');
-                    habitat.classList.remove('home-level-1', 'home-level-2', 'home-level-3');
-                    habitat.classList.add('home-level-' + state.owl.homeLevel);
-                    const layer = habitat.querySelector('.home-furnishing');
-                    if (layer) layer.innerHTML = ['bookcase', 'lamp', 'plant', 'rug', 'desk', 'window']
-                        .map(slot => selected(slot)).filter(Boolean).map(owlHomePieceMarkup).join('');
-                });
+                const companionId = state.owl.equipped.companion;
+                const companionItem = OWL_SHOP_ITEMS.find(item => item.id === companionId);
                 document.querySelectorAll('.owl-sprite').forEach(sprite => {
                     sprite.classList.add('is-pixel-art', 'has-frames');
                     sprite.innerHTML = '<span class="doodle-character">' + writerCompanionMarkup(companionItem.id) + '</span>';
                 });
-                const label = [companionItem, cage].filter(Boolean).map(item => item.name).join(' · ');
                 document.querySelectorAll(".companion-name").forEach(node => {
                     node.textContent = companionItem.name + " · compañero de escritura";
                 });
                 document.querySelectorAll(".manuscript-label span:first-child").forEach(node => {
                     node.textContent = "Libro de " + companionItem.name;
                 });
-                ['writing-owl-equipped', 'shop-owl-equipped'].forEach(id => {
-                    const node = document.getElementById(id);
-                    if (node) node.textContent = label;
-                });
-                ui.updateOwlHomeStatus();
-                room.renderHabitats();
+                ui.updateOwlProgress();
+                owlMotionMode = '';
                 ui.setOwlMotion('idle');
             },
 
-            updateOwlHomeStatus: () => {
-                state.owl = normalizeOwlState(state.owl);
+            updateOwlProgress: () => {
                 const owl = state.owl;
                 const bond = Math.min(10, 1 + Math.floor(owl.totalWordsWritten / 100));
-                [['writing-home-level', 'shop-home-level']].flat().forEach(id => { const node = document.getElementById(id); if (node) node.textContent = String(owl.homeLevel); });
-                [['writing-bond-level', 'shop-bond-level']].flat().forEach(id => { const node = document.getElementById(id); if (node) node.textContent = String(bond); });
-                [['writing-feathers', 'shop-feathers']].flat().forEach(id => { const node = document.getElementById(id); if (node) node.textContent = String(owl.coins); });
-                const notebook = document.getElementById('owl-last-memory');
-                const latestMemory = owl.memories[owl.memories.length - 1];
-                if (notebook) notebook.textContent = latestMemory ? `${latestMemory.phaseName}: ${latestMemory.excerpt}` : 'Esperando nuestra primera escena';
-                if (notebook && latestMemory) notebook.title = latestMemory.excerpt;
-                const nextCost = owl.homeLevel === 1 ? 8 : owl.homeLevel === 2 ? 18 : 0;
-                [['writing-home-upgrade', 'shop-home-upgrade']].flat().forEach(id => {
-                    const button = document.getElementById(id);
-                    if (!button) return;
-                    button.disabled = !nextCost || owl.coins < nextCost;
-                    button.textContent = nextCost ? `Ampliar · ${nextCost} 🪶` : 'Casa completa';
-                });
+                for (const prefix of ['writing', 'shop']) {
+                    const bondNode = document.getElementById(prefix + '-bond-level');
+                    const feathersNode = document.getElementById(prefix + '-feathers');
+                    if (bondNode) bondNode.textContent = String(bond);
+                    if (feathersNode) feathersNode.textContent = String(owl.coins);
+                }
             },
 
             greetOwl: () => {
@@ -2740,7 +2579,7 @@
                 const dialogue = document.getElementById('companion-dialogue');
                 if (dialogue) dialogue.textContent = "¡Ya estoy listo para llenar otra página contigo!";
                 const status = document.getElementById('companion-status');
-                if (status) status.textContent = '¡Plumín saluda!';
+                if (status) status.textContent = '¡Te saluda!';
                 ui.setOwlMotion('talk');
             },
 
@@ -2750,20 +2589,12 @@
                 state.owl = normalizeOwlState(state.owl);
                 container.innerHTML = OWL_SHOP_ITEMS.map(item => {
                     const owned = state.owl.owned.includes(item.id);
-                    const equipped = state.owl.equipped[item.slot] === item.id;
-                    const currency = item.currency === 'plumillas' ? '🪶' : '✒️';
-                    const balance = item.currency === 'plumillas' ? state.owl.coins : state.tinteros;
-                    const disabled = equipped || (!owned && balance < item.cost);
+                    const equipped = state.owl.equipped.companion === item.id;
+                    const disabled = equipped || (!owned && state.owl.coins < item.cost);
                     const action = owned ? "game.equipOwlItem('" + item.id + "')" : "game.buyOwlItem('" + item.id + "')";
-                    const buttonText = equipped ? 'Equipado' : (owned ? 'Equipar' : (item.included ? 'Incluido' : 'Comprar · ' + item.cost + ' ' + currency));
-                    const isFurniture = item.currency === 'plumillas';
-                    const preview = item.slot === 'companion'
-                        ? '<span class="owl-preview-doodle">' + writerCompanionMarkup(item.id) + '</span>'
-                        : (isFurniture
-                            ? '<span class="furniture-preview">' + item.icon + '</span>'
-                            : '<span class="cage-preview ' + (item.cssClass || '') + '">' + item.icon + '</span>');
-                    const previewClass = item.slot === 'companion' ? ' companion-preview' : '';
-                    return '<article class="owl-shop-card"><div class="owl-item-preview' + previewClass + '">' + preview + '</div>' +
+                    const buttonText = equipped ? 'En uso' : (owned ? 'Elegir' : 'Desbloquear · ' + item.cost + ' 🪶');
+                    const preview = '<span class="owl-preview-doodle">' + writerCompanionMarkup(item.id) + '</span>';
+                    return '<article class="owl-shop-card"><div class="owl-item-preview companion-preview">' + preview + '</div>' +
                         '<span class="owl-item-category">' + escapeHTML(item.category) + '</span>' +
                         '<h4>' + escapeHTML(item.name) + '</h4><p>' + escapeHTML(item.desc) + '</p>' +
                         '<button class="btn ' + (equipped ? 'equipped' : 'btn-secondary') + '" ' + (disabled ? 'disabled' : '') +

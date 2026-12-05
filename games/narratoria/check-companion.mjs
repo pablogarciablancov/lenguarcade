@@ -24,7 +24,6 @@ for (const token of [
   'idle: [0, 1, 0]', 'flap: [2, 3]', 'think: [4, 0, 4]',
   'talk: [5, 0, 5, 0, 5, 0]', 'cheer: [6, 0, 6, 0]', 'sleep: [7]',
   'sheet.style.backgroundPosition = (column * 100 / 3)', 'prefers-reduced-motion: reduce',
-  'game.upgradeOwlHome()',
   'normalizeOwlState(source.owl)', 'normalizeOwlState(loaded.owl)'
 ]) assert.ok(html.includes(token), 'Falta el comportamiento esperado de Narratoria: ' + token);
 
@@ -34,22 +33,17 @@ assert.ok(writingScreen.indexOf('id="writer-companion"') < writingScreen.indexOf
 assert.ok(writingScreen.indexOf('id="ui-writing-mission"') > writingScreen.indexOf('id="writing-codex"'), 'La misión debe permanecer dentro del desplegable.');
 assert.ok(writingScreen.indexOf('id="objective-list"') > writingScreen.indexOf('id="writing-codex"'), 'Los objetivos deben permanecer dentro del desplegable.');
 for (const token of [
-  'id="writing-owl-habitat"', 'id="owl-shop-container"', 'id="shop-owl-habitat"',
-  'id="writing-feathers"', 'id="shop-feathers"', 'rewardLedgers', 'mergeOwlProgress', 'homeLevel',
-  'id: "home_bookcase"', 'id: "home_lamp"', 'id: "home_plant"', 'id: "home_rug"',
-  'id: "home_desk"', 'id: "home_window"', 'currency: "plumillas"'
-]) assert.ok(html.includes(token), 'Falta la evolución del hogar: ' + token);
-
-for (const item of ['cage_roble', 'cage_jardin', 'cage_gremio', 'cage_noche', 'home_bookcase', 'home_lamp', 'home_plant', 'home_rug', 'home_desk', 'home_window']) {
-  assert.ok(html.includes('id: "' + item + '"'), 'Falta el elemento de estudio ' + item + '.');
+  'class="companion-portrait"', 'id="owl-shop-container"', 'id="plumin-shop-sprite"',
+  'id="writing-feathers"', 'id="shop-feathers"', 'rewardLedgers', 'mergeOwlProgress'
+]) assert.ok(html.includes(token), 'Falta una función del compañero: ' + token);
+for (const token of ['room.js', 'room.css', 'normalizeRoom', 'room.open()', 'owl-habitat', 'cage_', 'home-piece', 'homeLevel', 'upgradeOwlHome']) {
+  assert.ok(!html.includes(token), 'La decoración sigue activa: ' + token);
 }
 for (const token of ['skin_grafito', 'head_gorro', 'head_corona', 'face_gafas', 'body_capa', 'body_delantal', 'OWL_ACCESSORY_ART', 'owlAccessoryMarkup', 'class="owl-wearable"']) {
   assert.ok(!html.includes(token), 'El sistema de accesorios personales sigue activo: ' + token);
 }
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(ids).size, ids.length, 'Hay identificadores HTML duplicados.');
-assert.ok(html.includes('room.open()') && html.includes('room.renderHabitats()'), 'La habitación y sus elementos deben seguir disponibles.');
-assert.ok(html.includes('id="owl-notebook"') && html.includes('id="owl-last-memory"'), 'El hogar debe mostrar el cuaderno persistente.');
 assert.ok(html.includes('phaseRewardLedgers') && html.includes('registerOwlPhaseReward'), 'Las recompensas deben guardarse por historia y fase.');
 assert.ok(html.includes('game.trackOwlWritingProgress(c)') && !html.includes('game.awardOwlWritingCoins(c)'), 'Escribir palabras no debe conceder plumillas.');
 assert.ok(html.includes("companion.classList.toggle('is-thinking'") && html.includes("ui.setOwlMotion('think')"), 'Una pausa debe cambiar la postura del compañero.');
@@ -68,4 +62,23 @@ assert.equal(registerOwlPhaseReward(owl, 'story-a', 0, memory), true);
 assert.equal(registerOwlPhaseReward(owl, 'story-a', 0, memory), false);
 assert.equal(owl.coins, 5);
 assert.equal(owl.memories.length, 1);
-console.log('Narratoria OK · ocho atlas pixel art 4×2 verificados · poses animadas · habitación y elementos conservados · sin vestuario equipable.');
+const shopItems = html.match(/const OWL_SHOP_ITEMS = \[[\s\S]*?\n        \];/)?.[0];
+const defaultOwl = html.match(/const DEFAULT_OWL_STATE = \{[\s\S]*?\n        \};/)?.[0];
+const normalizer = html.match(/function normalizeOwlState\([\s\S]*?\n        \}/)?.[0];
+assert.ok(shopItems && defaultOwl && normalizer, 'Falta la restauración de compañeros guardados.');
+const normalizeOwlState = vm.runInNewContext(`${shopItems}\n${defaultOwl}\n${normalizer}; normalizeOwlState`);
+const restored = normalizeOwlState(JSON.parse(JSON.stringify({
+  owned: ['writer_brote', 'cage_jardin', 'home_lamp'],
+  equipped: { companion: 'writer_brote', cage: 'cage_jardin', lamp: 'home_lamp' },
+  room: { edited: true }, homeLevel: 3, coins: 7, totalWordsWritten: 135,
+  phaseRewardLedgers: { 'story-a': [0] }, memories: [memory]
+})));
+assert.deepEqual([...restored.owned], [...companionIds.slice(0, 3), 'writer_brote']);
+assert.equal(restored.equipped.companion, 'writer_brote');
+assert.deepEqual(Object.keys(restored.equipped), ['companion']);
+assert.equal(restored.coins, 7);
+assert.equal(restored.totalWordsWritten, 135);
+assert.equal(restored.memories[0].excerpt, memory.excerpt);
+assert.equal(registerOwlPhaseReward(restored, 'story-a', 0, memory), false);
+assert.equal(normalizeOwlState({ equipped: { companion: 'writer_pompon' } }).equipped.companion, 'writer_plumin');
+console.log('Narratoria OK · ocho atlas pixel art · poses animadas · progreso compatible con partidas antiguas.');
