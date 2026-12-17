@@ -975,3 +975,9 @@ Rayuela: los alumnos ven únicamente la valoración media global de las historia
 - Una migración desactiva la marca del evento en talleres existentes y cierra batallas pendientes. No borra partidas, eventos de XP ni premios históricos. Retira las funciones SQL que liquidaban premios nuevos.
 - Las simulaciones de 30 alumnos y la limitación de consultas del panel solo prueban el código con servicios simulados. La disponibilidad en la red escolar y EduSafe necesitan una prueba real con trazas de red y errores 504/546.
 - En los registros de Supabase del 12 de noviembre (07:00–17:00 UTC) constan 5.895 respuestas 200 de `class-boss` y 51 errores 546; `save-progress` registró 176 errores 546 y `student-dashboard`, 219. Es evidencia de saturación o espera del backend durante aquel periodo, no una prueba sobre el filtro escolar.
+## 2026-12-17 · Conexión intermitente y guardados confirmados
+
+- La restauración del alumno reintenta una lectura temporalmente fallida y conserva la identidad Supabase si la red o el servicio no responde. Un error 503 no se presenta como sesión caducada.
+- Las consultas de los juegos usan el token actualizado por otra pestaña cuando la identidad técnica rota. Si el guardado se confirma pero la recarga del panel falla, se confirma el guardado sin repetir el premio.
+- La verificación común distingue ausencia real de sesión (401) de fallo de consulta a `app_sessions` o `profiles` (503). No se relajan la validación del JWT ni los permisos.
+- Queda pendiente publicar el HTML de Apps Script y las funciones que importan `_shared/lenguarcade.ts`, además de una prueba de 30 alumnos en la red del colegio.

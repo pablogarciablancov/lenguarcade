@@ -1004,3 +1004,9 @@ Rayuela: autor ve media global de su historia; lector no recibe esa media, aunqu
 - Tras aplicar la migración y desplegar la función, una petición autenticada antigua a `class-boss` debe responder 410 y no crear batallas ni XP; los talleres normales y las recompensas históricas siguen visibles.
 - Validar con 30 cuentas reales en la red del colegio: entradas Google, apertura de juegos, guardados simultáneos, XP y puntos de Flota. Registrar tasas de 200/504/546 y duración de `google-student-login`, `student-dashboard`, `student-access-state` y `save-progress`.
 - Repetir una sesión con 45–60 usuarios simulados contra un entorno de pruebas, sin escribir XP de alumnos. Si una petición falla antes de llegar a Supabase, contrastar la traza con EduSafe y el equipo de informática.
+## 2026-12-17 · Recuperación ante fallos de red
+
+- `node scripts/check-student-auth-session.mjs` comprueba que un fallo temporal al restaurar conserva el token y que un guardado confirmado no se repite por fallar la actualización del panel.
+- `node --no-warnings scripts/check-live-access.mjs` comprueba JWT, revocación y que un error temporal de consulta devuelve 503.
+- Después de publicar: en un alumno, entrar con Google, abrir un juego y guardar; interrumpir brevemente la red y recargar. Debe conservar la sesión y el progreso. Comprobar cierre de sesión voluntario y cierre docente del juego.
+- Pedir a EduSafe el registro de bloqueos de la red escolar para `script.google.com`, `script.googleusercontent.com`, dominios de autenticación de Google y los cuatro dominios ya permitidos, durante una clase. Una falta de registros en Supabase por sí sola no distingue filtro, Wi-Fi y navegador.

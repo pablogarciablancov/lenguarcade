@@ -817,6 +817,7 @@ let supabaseRefreshPromise=null;
 
 function supabaseErrorMessage(code,status){
   if(code==='session_expired')return 'La sesión ha caducado. Vuelve a entrar.';
+  if(code==='session_unavailable'||status===503)return 'La conexión con LenguArcade falla temporalmente. Inténtalo de nuevo.';
   if(code==='invalid_credentials'||status===401)return 'Credenciales incorrectas.';
   if(code==='temporarily_blocked'||status===429)return 'Demasiados intentos. Espera unos minutos.';
   if(code==='google_login_required')return 'Entra con tu cuenta de Google de Fomento.';
@@ -918,6 +919,10 @@ async function ensureSupabaseAccessToken(accessToken){
   if(!supabaseBackend||!accessToken||accessToken!==token)return accessToken;
   let session=readSupabaseSession();
   if(!session)return accessToken;
+  if(session.access_token!==accessToken){
+    token=session.access_token;
+    return token;
+  }
   if(Number(session.expires_at||0)*1000>=Date.now()+45000)return accessToken;
   const oldToken=token;
   session=await refreshSupabaseSession(session);
@@ -976,7 +981,13 @@ async function restoreSupabaseStudentSession(){
     token=session.access_token;
     supabaseBackend=true;
     if(legacySessionToken)legacyTokenBySupabaseToken.set(token,legacySessionToken);
-    const dashboard=await loadSupabaseDashboard(token);
+    let dashboard;
+    try{dashboard=await loadSupabaseDashboard(token);}
+    catch(error){
+      if(!error.isNetworkError&&error.status!==503)throw error;
+      await new Promise(resolve=>setTimeout(resolve,1200));
+      dashboard=await loadSupabaseDashboard(token);
+    }
     secureSessionVerified=true;
     currentDashboard=dashboard;
     saveCache('LA_DASHBOARD_CACHE',dashboard);
@@ -988,7 +999,7 @@ async function restoreSupabaseStudentSession(){
     if(technicalSessionInvalid||(error.status===401&&error.code==='unauthorized')){
       localStorage.removeItem(LA_SUPABASE_SESSION_KEY);
     }
-    localStorage.removeItem('LA_DASHBOARD_CACHE');
+    if(technicalSessionInvalid||error.status===401)localStorage.removeItem('LA_DASHBOARD_CACHE');
     localStorage.removeItem('LA_STUDENT_TOKEN');
     localStorage.removeItem(LA_LEGACY_SESSION_KEY);
     studentSessionGeneration++;
@@ -1000,7 +1011,9 @@ async function restoreSupabaseStudentSession(){
     secureSessionVerified=false;
     setSecureLoginStatus(error.code==='session_expired'
       ?'Tu sesión ha caducado. Entra de nuevo con tu cuenta de Google de Fomento.'
-      :'No se ha podido recuperar la sesión. Entra de nuevo.');
+      :(error.isNetworkError||error.status===503
+        ?'La red del colegio no ha respondido. Tu sesión se conserva; recarga la página para volver a intentarlo.'
+        :'No se ha podido recuperar la sesión. Entra de nuevo.'));
     return false;
   }
 }
@@ -1022,8 +1035,14 @@ callServer=async function(fn,args){
       delete payload.sessionToken;
       const saved=await callSupabaseFunction('save-progress',payload,accessToken);
       copyProgressToSheets('saveProgress',originalPayload,accessToken);
-      const dashboard=await loadSupabaseDashboard(accessToken);
-      return Object.assign({},saved,{dashboard});
+      try{
+        const dashboard=await loadSupabaseDashboard(accessToken);
+        return Object.assign({},saved,{dashboard});
+      }catch(error){
+        // El guardado ya se confirmó: una recarga fallida no debe repetir el premio.
+        console.warn('El progreso se guardó, pero el panel no se pudo actualizar.',error);
+        return saved;
+      }
     }
     if(fn==='saveGameCheckpoint'){
       const originalPayload=Object.assign({},args[0]||{});
