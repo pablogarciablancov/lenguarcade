@@ -80,7 +80,11 @@ export async function requireProfileSession(request: Request, options: { gateway
     .order("created_at", { ascending:false })
     .limit(1)
     .maybeSingle();
-  if (sessionError || !session) {
+  if (sessionError) {
+    console.error("app_sessions lookup failed", sessionError);
+    throw jsonResponse({ ok:false, error:"session_unavailable" }, 503);
+  }
+  if (!session) {
     throw new Response(JSON.stringify({ ok:false, error:"session_expired" }), {
       status:401,
       headers:{ ...corsHeaders, "Content-Type":"application/json; charset=utf-8" },
@@ -90,8 +94,12 @@ export async function requireProfileSession(request: Request, options: { gateway
     .from("profiles")
     .select("organization_id,role,active")
     .eq("id", session.profile_id)
-    .single();
-  if (profileError || !profile?.active) {
+    .maybeSingle();
+  if (profileError) {
+    console.error("profiles lookup failed", profileError);
+    throw jsonResponse({ ok:false, error:"session_unavailable" }, 503);
+  }
+  if (!profile?.active) {
     throw new Response(JSON.stringify({ ok:false, error:"session_expired" }), {
       status:401,
       headers:{ ...corsHeaders, "Content-Type":"application/json; charset=utf-8" },

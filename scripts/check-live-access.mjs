@@ -43,9 +43,10 @@ function evaluateTypeScript(source,context,tail=''){
   let getUserCalls=0;
   const id='11111111-1111-4111-8111-111111111111';
   let revoked=false;
+  let lookupError=false;
   const admin={from(table){
     const query={select(){return this;},eq(){return this;},is(){return this;},gt(){return this;},order(){return this;},limit(){return this;},
-      async maybeSingle(){return {data:revoked?null:{profile_id:'p1',expires_at:'later'},error:null};},
+      async maybeSingle(){return {data:table==='profiles'?{organization_id:'org1',role:'student',active:true}:(revoked?null:{profile_id:'p1',expires_at:'later'}),error:lookupError?{message:'temporarily unavailable'}:null};},
       async single(){return {data:{organization_id:'org1',role:'student',active:true},error:null};}};
     assert.ok(['app_sessions','profiles'].includes(table));
     return query;
@@ -71,6 +72,9 @@ function evaluateTypeScript(source,context,tail=''){
   const result=await requireSession(request(),{gatewayVerifiedJwt:true});
   assert.equal(result.profileId,'p1');
   assert.equal(getUserCalls,0);
+  lookupError=true;
+  await assert.rejects(requireSession(request(),{gatewayVerifiedJwt:true}),error=>error instanceof Response&&error.status===503);
+  lookupError=false;
   await assert.rejects(requireSession(request('anon'),{gatewayVerifiedJwt:true}),error=>error instanceof Response&&error.status===401);
   revoked=true;
   await assert.rejects(requireSession(request(),{gatewayVerifiedJwt:true}),error=>error instanceof Response&&error.status===401);

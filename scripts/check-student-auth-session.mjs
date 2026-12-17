@@ -5,6 +5,9 @@ import vm from 'node:vm';
 // Sesiones de LenguArcade: solo Google/Fomento. Las pruebas no realizan
 // peticiones externas ni comparten tokens o datos de alumnos reales.
 const source=fs.readFileSync('apps-script/LenguArcade_Alumno.html','utf8');
+const sharedBackend=fs.readFileSync('supabase/functions/_shared/lenguarcade.ts','utf8');
+assert.match(sharedBackend,/if \(sessionError\)[\s\S]*?session_unavailable[\s\S]*?if \(!session\)/,'Un error de base de datos no caduca la sesión');
+assert.match(sharedBackend,/if \(profileError\)[\s\S]*?session_unavailable[\s\S]*?if \(!profile\?\.active\)/,'Un error temporal del perfil tampoco caduca la sesión');
 const auth=source.slice(source.indexOf('let secureSessionVerified=false;'),source.indexOf('const sessionVerificationToken=token;'));
 const bridge=source.slice(source.indexOf('callServer=async function(fn,args){'),source.indexOf('renderClasses=function(){};'));
 const logout=source.slice(source.indexOf('async function secureStudentLogout(){'),source.indexOf('login=function(){return window.secureStudentLogin();};'));
@@ -26,7 +29,7 @@ function storage() {
 function server() {
   const access=new Map(),refresh=new Map(),appSessions=new Map(),users=new Map();
   const stats={signup:0,refresh:0,logout:0,google:0,save:0,dashboard:0,pin:0,password:0};
-  let id=0,signupStatus=0,refreshStatus=0,logoutStatus=0;
+  let id=0,signupStatus=0,refreshStatus=0,logoutStatus=0,dashboardStatus=0,dashboardNetworkFailures=0;
   const response=(status,body)=>({ok:status>=200&&status<300,status,json:async()=>body});
   function tokens(user) {
     const n=++user.serial;
@@ -77,6 +80,8 @@ function server() {
     if(!login)return response(401,{error:'session_expired'});
     if(path==='/functions/v1/student-dashboard') {
       stats.dashboard++;
+      if(dashboardNetworkFailures>0){dashboardNetworkFailures--;throw new TypeError('Failed to fetch');}
+      if(dashboardStatus)return response(dashboardStatus,{error:'session_unavailable'});
       return response(200,{
         ok:true,student:{email:login.email,studentId:login.email,role:login.role},
         general:{xp:15},games:[{gameId:'battlegrafia',progress:{xp:15}}],
@@ -106,6 +111,8 @@ function server() {
     setSignupStatus:value=>signupStatus=value,
     setRefreshStatus:value=>refreshStatus=value,
     setLogoutStatus:value=>logoutStatus=value,
+    setDashboardStatus:value=>dashboardStatus=value,
+    setDashboardNetworkFailures:value=>dashboardNetworkFailures=value,
     invalidateRefresh:value=>refresh.delete(value),
   };
 }
@@ -117,7 +124,7 @@ function client(api,store=storage(),email='uno@alumno.fomento.edu') {
     loginCard:{classList:{add(){},remove(){}},querySelector(){return {textContent:''};}},
   };
   const ctx=vm.createContext({
-    localStorage:store,fetch:api.fetch,console,
+    localStorage:store,fetch:api.fetch,console,setTimeout:callback=>callback(),
     callServer:async()=>{throw new Error('No se permite el inicio de sesión antiguo');},
     baseCall:(fn,args)=>api.googleLogin(args[0],fn,email),
     token:'',currentDashboard:null,busy:false,
@@ -170,6 +177,17 @@ assert.equal(api.stats.password,0,'Contraseña docente no se consulta');
 const saved=await first.evaluate('callServer("saveProgress",[{sessionToken:token,gameId:"battlegrafia"}])');
 assert.equal(saved.dashboard.student.email,'uno@alumno.fomento.edu');
 assert.equal(api.stats.save,1);
+api.setDashboardNetworkFailures(1);
+const confirmed=await first.evaluate('callServer("saveProgress",[{sessionToken:token,gameId:"battlegrafia",resultId:"offline-panel"}])');
+assert.equal(confirmed.ok,true,'La recarga del panel no invalida un guardado confirmado');
+assert.equal(api.stats.save,2,'El guardado no se repite por el fallo de la recarga');
+api.setDashboardStatus(503);
+const recovering=client(api,shared);
+assert.equal(await recovering.evaluate('restoreSupabaseStudentSession()'),false);
+assert.ok(shared.getItem('LA_SUPABASE_SESSION'),'Una caída temporal conserva la identidad');
+assert.match(recovering.messages.at(-1),/sesión se conserva/);
+api.setDashboardStatus(0);
+assert.equal(await recovering.evaluate('restoreSupabaseStudentSession()'),true);
 
 assert.equal(await first.evaluate('secureStudentLogout()'),true);
 assert.equal(api.stats.logout,1);
